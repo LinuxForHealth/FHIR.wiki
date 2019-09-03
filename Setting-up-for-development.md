@@ -15,7 +15,7 @@ The Watson Health FHIR Server has been tested with OpenJDK 8, OpenJDK 11, and th
 The Watson Health FHIR Server is a multi-module Maven project. Any recent version should work.
 
 ## Build the code
-Execute the following from the root of the project: `mvn clean install -f fhir-parent/pom.xml`
+Git clone and execute the following from the root of the project: `mvn clean install -f fhir-parent/pom.xml`
 
 ## Import to your IDE / editor of choice
 Most of the core team is using Eclipse, but feel free to use anything you want.
