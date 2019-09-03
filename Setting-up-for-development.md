@@ -2,7 +2,6 @@
   * [Java 8](#java-8-or-above)
   * [Maven](#maven) 
 * [Build the code](#build-the-code)
-* [Import to your IDE / editor of choice](#import-to-your-ide--editor-of-choice)
 * [Importing to Eclipse](#importing-to-eclipse)
 * [Running from Eclipse](#running-from-eclipse)
 * [Installing the server](#installing-the-server)
