@@ -40,7 +40,7 @@ To run the Watson Health FHIR Server from Eclipse you must first install a Liber
 ### Installing the server
 After building the project, navigate to `fhir-install/target`, unzip `fhir-server-distribution.zip`, and enter the directory; then
 
-1. Execute `./install.sh` or `install.bat` depending on your platform. This will install OpenLiberty with a single server named "fhir-server".
+1. From a terminal, execute `./install.sh` or `install.bat` depending on your platform. This will install OpenLiberty with a single server named "fhir-server".
 2. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed.
 
 ### Running the server
