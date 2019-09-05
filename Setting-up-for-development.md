@@ -5,7 +5,7 @@
 * [Importing to Eclipse](#importing-to-eclipse)
 * [Running from Eclipse](#running-from-eclipse)
 * [Installing the server](#installing-the-server)
-* [Running the end-to-end tests from eclipse](#running-the-end-to-end-tests-from-eclipse)
+* [Running the end-to-end tests from Eclipse](#running-the-end-to-end-tests-from-eclipse)
 
 ## Prereqs
 ### Java 8 (or above)
@@ -44,5 +44,5 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 ### Running the server
 Once configured, you can start and stop the server from the Servers view.
 
-## Running the end-to-end tests from eclipse
+## Running the end-to-end tests from Eclipse
 Navigate to `fhir-server-test/src/test/java`, right-click `testng.xml`, and Run As a TestNG Suite
