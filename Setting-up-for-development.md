@@ -21,16 +21,14 @@ Git clone and execute the following from the root of the project: `mvn clean ins
 Most of the core team is using Eclipse, but feel free to use anything you want.
 
 ### Importing to Eclipse
-If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2019-06/r/eclipse-ide-enterprise-java-developers) and installing with the following plugins:
+If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2019-06/r/eclipse-ide-enterprise-java-developers) and installing the following plugins:
 * [TestNG](https://testng.org/doc/eclipse.html)
 * [IBM Liberty Developer Tools](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools)
 
 Once installed, navigate to Preferences and make the following changes:
-1. Maven > Java EE Integration -> uncheck `Enable Java EE configuration`
-2. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`
-
-The former will prevent eclipse from generating needless "EAR" projects for each maven module.
-The latter will speed up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
+1. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`.
+    This will speed up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
+2. TODO: figure out how to prevent Eclipse from producing unnecessary EAR projects upon import
 
 Finally, import the projects as `Existing Maven Projects` and M2Eclipse will configure the projects.
 
