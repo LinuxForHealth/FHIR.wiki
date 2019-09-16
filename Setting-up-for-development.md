@@ -9,10 +9,10 @@
 
 ## Prereqs
 ### Java 8 (or above)
-The Watson Health FHIR Server has been tested with OpenJDK 8, OpenJDK 11, and the IBM SDK, Java Technology Edition, Version 8. To install Java on your system, we recommend downloading and installing Java 8 from https://adoptopenjdk.net/.
+The IBM Server for HL7 FHIR has been tested with OpenJDK 8, OpenJDK 11, and the IBM SDK, Java Technology Edition, Version 8. To install Java on your system, we recommend downloading and installing Java 8 from https://adoptopenjdk.net/.
 
 ### Maven
-The Watson Health FHIR Server is a multi-module Maven project. Any recent version should work.
+The IBM Server for HL7 FHIR is a multi-module Maven project. Any recent version should work.
 
 ## Build the code
 Git clone and execute the following from the root of the project: 
@@ -41,7 +41,7 @@ Once installed, navigate to Preferences and make the following changes:
 Finally, import the projects as `Existing Maven Projects` and M2Eclipse will configure the projects.
 
 ## Running from Eclipse
-To run the Watson Health FHIR Server from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the FHIR Server to a local directory first, then Define a Server in eclipse and point it at the install location.
+To run the IBM Server for HL7 FHIR from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
 
 ### Installing the server
 After building the project, navigate to `fhir-install/target`, unzip `fhir-server-distribution.zip`, and enter the directory; then
