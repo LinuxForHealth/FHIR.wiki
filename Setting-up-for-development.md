@@ -42,7 +42,7 @@ Note: to work around [an issue](https://github.com/OpenLiberty/open-liberty-tool
 * fhir-server-webapp
 * fhir-bulkimportexport-webapp
 
-For information on adding the facet, please see [Eclipse help](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.jst.j2ee.doc.user%2Ftopics%2Ftaddingfacet.html).
+Unfortunately, this may still generate fhir-server-webappEAR and fhir-bulkimportexport-webappEAR projects, but these are safe to delete. For information on how to add the facet, please see [Eclipse help](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.jst.j2ee.doc.user%2Ftopics%2Ftaddingfacet.html).
 
 ## Running from Eclipse
 To run the IBM Server for HL7 FHIR from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
