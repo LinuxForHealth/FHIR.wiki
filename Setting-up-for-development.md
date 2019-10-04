@@ -35,7 +35,9 @@ If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise J
 
 Once installed, navigate to Preferences and make the following changes:
 1. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`.
+
     This will speed up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
+
 2. Import the projects as `Existing Maven Projects` and M2Eclipse will configure the projects.
 
 Note: to work around [an issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) where the Import generates many extraneous EAR projects, we've disabled the m2e "WTP" activation via the pom.xml in fhir-parent.  As a consequence, you will need to manually add the "Dynamic Web Project" facet to the following projects in order to deploy the server from within Eclipse:
