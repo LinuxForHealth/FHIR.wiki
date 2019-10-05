@@ -9,10 +9,10 @@
 
 ## Prereqs
 ### Java 8 (or above)
-The IBM Server for HL7 FHIR has been tested with OpenJDK 8, OpenJDK 11, and the IBM SDK, Java Technology Edition, Version 8. To install Java on your system, we recommend downloading and installing Java 8 from https://adoptopenjdk.net/.
+The IBM FHIR Server has been tested with OpenJDK 8, OpenJDK 11, and the IBM SDK, Java Technology Edition, Version 8. To install Java on your system, we recommend downloading and installing Java 8 from https://adoptopenjdk.net/.
 
 ### Maven
-The IBM Server for HL7 FHIR is a multi-module Maven project. Any recent version should work.
+The IBM FHIR Server is a multi-module Maven project. Any recent version should work.
 
 ## Build the code
 Git clone and execute the following from the root of the project: 
@@ -47,7 +47,7 @@ Note: to work around [an issue](https://github.com/OpenLiberty/open-liberty-tool
 Unfortunately, this may still generate fhir-server-webappEAR and fhir-bulkimportexport-webappEAR projects, but these are safe to delete. For information on how to add the facet, please see [Eclipse help](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.jst.j2ee.doc.user%2Ftopics%2Ftaddingfacet.html).
 
 ## Running from Eclipse
-To run the IBM Server for HL7 FHIR from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
+To run the IBM FHIR Server from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
 
 ### Installing the server
 After building the project, navigate to `fhir-install/target`, unzip `fhir-server-distribution.zip`, and enter the directory; then
