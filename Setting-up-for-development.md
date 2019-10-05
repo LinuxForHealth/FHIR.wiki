@@ -19,7 +19,7 @@ Git clone and execute the following from the root of the project:
 
 1. `mvn clean install -f fhir-examples/pom.xml`
 
-This project contains every FHIR R4 example from the spec along with additional sample we generate for our tests. Since it rarely changes, we kept it out of the main build for now. In the near future we'll have the build artifact available from some repository and this step can go away.
+This project contains every FHIR R4 example from the spec along with additional samples that we generate for our tests. Since it rarely changes, we kept it out of the main build for now. In the near future we'll have the build artifact available from some repository and this step can go away.
 
 2. `mvn clean install -f fhir-parent/pom.xml`
 
