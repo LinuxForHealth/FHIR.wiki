@@ -56,4 +56,6 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 Once configured, you can start and stop the server from the Servers view.
 
 ## Running the end-to-end tests from Eclipse
-With a running server on localhost:9443, navigate to `fhir-server-test/src/test/java`, right-click `testng.xml`, and Run As a TestNG Suite
+With a running server on localhost:9443, navigate to `fhir-server-test/src/test/java`, right-click `testng.xml`, and Run As a TestNG Suite.
+
+Alternative endpoints and client settings can be configured at `fhir-server-test/src/test/resources/test.properties`.
