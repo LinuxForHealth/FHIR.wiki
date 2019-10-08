@@ -32,7 +32,7 @@ Most of the core team is using Eclipse, but feel free to use anything you want.
 If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2019-06/r/eclipse-ide-enterprise-java-developers) and installing the following plugins:
 * [TestNG](https://testng.org/doc/eclipse.html)
 * [IBM Liberty Developer Tools](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools)
-* [Checkstyle configuration plugin for M2Eclipse](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/)
+* [Checkstyle configuration plugin for M2Eclipse](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/) (possible to install from 'Discover m2e connectors' dialog during project import)
 
 Once installed, navigate to Preferences and make the following changes:
 1. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`.
