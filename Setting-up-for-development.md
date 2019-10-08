@@ -40,7 +40,7 @@ Once installed, navigate to Preferences and make the following changes:
 
 2. Import the projects as `Existing Maven Projects` and M2Eclipse will configure the projects.
 
-Note: to work around [an issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) where the Import generates many extraneous EAR projects.  Unfortunately, this may still generate fhir-server-webappEAR and fhir-bulkimportexport-webappEAR projects, but these are safe to delete. 
+Note: there is a [Liberty Tools issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) which leads to the creation of extraneous EAR projects for each project used by the webapp. These projects are only generated a single time and should be deleted from your system. 
 
 ## Running from Eclipse
 To run the IBM FHIR Server from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
