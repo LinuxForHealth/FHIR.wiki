@@ -17,11 +17,11 @@ The IBM FHIR Server is a multi-module Maven project. Any recent version should w
 ## Build the code
 Git clone and execute the following from the root of the project: 
 
-1. `mvn clean install -f fhir-examples/pom.xml`
+1. `mvn clean install -f fhir-examples`
 
 This project contains every FHIR R4 example from the spec along with additional samples that we generate for our tests. Since it rarely changes, we kept it out of the main build for now. In the near future we'll have the build artifact available from some repository and this step can go away.
 
-2. `mvn clean install -f fhir-parent/pom.xml`
+2. `mvn clean install -f fhir-parent`
 
 This project will invoke the FHIR Server build. After the build, a zip installable will be available under `fhir-install/target`.  Alternatively, you can build a docker image from the installable by running `Docker build .` from `fhir-install`.
 
