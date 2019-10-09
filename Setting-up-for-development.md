@@ -47,7 +47,7 @@ Note: (2) if you import fhir-tools, you may be prompted to fix the m2e connector
 
 In this case, it is recommended you 'Setup Maven plugin connectors', and click Finish. 
 
-Note: (3) If you are prompted to install the m2e connector for Checkstyle Plugin, please do install and setup.
+Note: (3) If you are prompted to install the m2e connector for Checkstyle Plugin, please do install and setup. `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-checkstyle-plugin:3.1.0:check (execution: default, phase: validate)`
 
 ## Running from Eclipse
 To run the IBM FHIR Server from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
