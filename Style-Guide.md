@@ -208,6 +208,7 @@ public class MyClass {
 * Implementation leakage (e.g. propagating SQLException beyond the data access layer
 
 # Configuration Files 
-
+[Code Template](codetemplates.xml)
+[Eclipse Rules](TeamRules.xml)
 
 Original Author is the FHIR Team
