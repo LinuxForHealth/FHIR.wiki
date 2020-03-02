@@ -29,8 +29,8 @@ This project will invoke the FHIR Server build. After the build, a zip installab
 Most of the core team is using Eclipse, but feel free to use anything you want.
 
 ### Importing to Eclipse
-If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2019-06/r/eclipse-ide-enterprise-java-developers) and installing the following plugins:
-* [TestNG](https://testng.org/doc/eclipse.html)
+If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2019-12/r/eclipse-ide-enterprise-java-developers) and installing the following plugins:
+* [TestNG](https://testng.org/doc/eclipse.html) or on [BinTray Update Site](https://dl.bintray.com/testng-team/testng-eclipse/)
 * [IBM Liberty Developer Tools](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools)
 * [Checkstyle configuration plugin for M2Eclipse](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/) (possible to install from 'Discover m2e connectors' dialog during project import)
 
