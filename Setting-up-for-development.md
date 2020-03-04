@@ -12,10 +12,12 @@
 The IBM FHIR Server has been tested with OpenJDK 8, OpenJDK 11, and the IBM SDK, Java Technology Edition, Version 8. To install Java on your system, we recommend downloading and installing Java 8 from https://adoptopenjdk.net/.
 
 ### Maven
-The IBM FHIR Server is a multi-module Maven project. Any recent version should work.
+The IBM FHIR Server is a multi-module Maven project. Any recent version of Maven should work.
 
 ## Build the code
-Git clone and execute the following from the root of the project: 
+Git fork and clone this FHIR repository per the usual [GitHub Standard Fork & Pull Request Workflow](https://gist.github.com/Chaser324/ce0505fbed06b947d962).  
+
+Once cloned locally, execute the following from the root of the project: 
 
 1. `mvn clean install -f fhir-examples`
 
@@ -30,18 +32,18 @@ Most of the core team is using Eclipse, but feel free to use anything you want.
 
 ### Importing to Eclipse
 If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2019-12/r/eclipse-ide-enterprise-java-developers) and installing the following plugins:
-* [TestNG](https://testng.org/doc/eclipse.html) or on TestNG On BinTray [UpdateSite](https://dl.bintray.com/testng-team/testng-eclipse/)
-* [IBM Liberty Developer Tools](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools)
-* [Checkstyle configuration plugin for M2Eclipse](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/) (possible to install from 'Discover m2e connectors' dialog during project import)
+* [**TestNG**](https://testng.org/doc/eclipse.html) or on TestNG On BinTray [UpdateSite](https://dl.bintray.com/testng-team/testng-eclipse/). Note as of this writing, you won't be able to use the Eclipse Marketplace to install TestNG, so instead use 'Help > Install New Software' for location 'https://dl.bintray.com/testng-team/testng-eclipse/', and install all items.
+* [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. 
+* [**Checkstyle configuration plugin for M2Eclipse**](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/), using use 'Help > Install New Software'. (also possible to install from 'Discover m2e connectors' dialog during project import)
 
 Once installed, navigate to Preferences and make the following changes:
 1. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`.
 
     This will speed up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
 
-2. Import the projects as `Existing Maven Projects` and M2Eclipse will configure the projects.
+2. Import the projects as `Existing Maven Projects` and M2Eclipse will configure the projects. (import all projects)
 
-Note: (1) there is a [Liberty Tools issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) which leads to the automatic creation of extraneous EAR projects for each project used in a webapp. These projects are only generated a single time and should be deleted from your system. 
+Note: (1) there is a [Liberty Tools issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) which leads to the automatic creation of extraneous EAR projects for each project used in a webapp. These projects are only generated a single time and should be deleted from your system (delete all EAR projects). 
 
 Note: (2) if you import fhir-tools, you may be prompted to fix the m2e connector for maven-plugin-plugin. The error details are: `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-plugin-plugin:3.6.0:descriptor (execution: mojo-descriptor, phase: process-classes)`
 
