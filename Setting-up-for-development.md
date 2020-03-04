@@ -59,7 +59,8 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 
 1. From a terminal, execute `./install.sh` or `install.bat` depending on your platform. This will install OpenLiberty with a single server named "fhir-server".
 2. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed.
-3. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime\servers\fhir-server\config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`.
+3. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime/servers/fhir-server/config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`. (if the server is running, you will need to stop and re-start it)
+4. From eclipse, copy `fhir-operation/target/fhir-operation-4.0.1-SNAPSHOT-tests.jar` to `Liberty Runtime/servers/userlib/`. (if the server is running, you will need to stop and re-start it)
 
 ### Running the server
 Once configured, you can start and stop the server from the Servers view.
