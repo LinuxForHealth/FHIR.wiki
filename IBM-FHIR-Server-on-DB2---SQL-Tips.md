@@ -110,6 +110,95 @@ FROM SYSCAT.INDEXES
 WHERE INDSCHEMA LIKE 'FHIRDATA2'
 	AND TABNAME = 'OBSERVATION_TOKEN_VALUES'
 ORDER BY INDCARD DESC;
+```
+
+
+#### Tablespace: Check the EXTENTSIZE for a tablespace
+**Query**
+``` sql
+SELECT EXTENTSIZE FROM syscat.tablespaces WHERE tbspace = 'FHIR_TS'
+```
+**Result**
+``` sql
+EXTENTSIZE
+-----------
+          4
+  1 record(s) selected.
+```
+
+#### Schema: Check objects in a Schema
+**Query**
+``` sql
+select substr(OWNER,1,10) as OWNER,  substr(OBJECTSCHEMA,1,14) as OBJECTSCHEMA, substr(OBJECTNAME,1,30) as OBJECTNAME, OBJECTTYPE 
+from SYSIBMADM.OBJECTOWNERS 
+where OBJECTSCHEMA='FHIR_ADMIN' 
+with ur
+```
+**Result**
+```
+OWNER      OBJECTSCHEMA   OBJECTNAME                     OBJECTTYPE
+---------- -------------- ------------------------------ ------------------------
+DB2INST1   FHIR_ADMIN     FHIR_ADMIN                     SCHEMA
+DB2INST1   FHIR_ADMIN     SQL200227210218285             PROCEDURE
+DB2INST1   FHIR_ADMIN     TENANT_KEYS                    TABLE
+  3 record(s) selected.
+```
+
+#### Schema: Check Tablespace needs altering
+**Query**
+``` sql
+SELECT varchar(tbsp_name, 30) as tbsp_name, 
+  tbsp_free_pages - (tbsp_usable_pages - tbsp_page_top) AS freespaceBelowHWM
+FROM TABLE(MON_GET_TABLESPACE('',-2)) AS t 
+ORDER BY freespaceBelowHWM DESC
+```
+**Result**
+```
+TBSP_NAME  freespaceBelowHWM
+---------- -------------- 
+TSTENANT1	670080
+FHIR_TS	30432
+TS_TENANT5	1392
+SYSCATSPACE	0
+  5 record(s) selected.
+```
+
+#### Schema: Check the Object Types in a Schema
+**Query**
+``` sql
+select DISTINCT OBJECTTYPE
+from SYSIBMADM.OBJECTOWNERS
+where OBJECTSCHEMA in ('FHIR_ADMIN')
+with ur;
+```
+**Result** 
+``` sql
+OBJECTTYPE
+------------------------
+DB2 PACKAGE
+GLOBAL VARIABLE
+INDEX
+PROCEDURE
+SCHEMA
+SEQUENCE
+TABLE
+TABLE CONSTRAINT
+
+  8 record(s) selected.
+```
+
+#### Schema: Check if an object is managed in VERISON_HISTORY
+**Query**
+``` sql
+SELECT * FROM FHIR_ADMIN.VERSION_HISTORY WHERE SCHEMA_NAME = 'FHIR_ADMIN' AND OBJECT_NAME = 'SV_TENANT_ID'
+```
+**Result**
+``` sql
+SCHEMA_NAME OBJECT_TYPE OBJECT_NAME  VERSION APPLIED
+----------- ----------- ------------ ------- ----------------------------
+FHIR_ADMIN  VARIABLE    SV_TENANT_ID 1       2020-02-27-21.02.17.561092
+  1 record(s) selected.
+```
 
 -- References
 -- REORG INDEXES/TABLE command using the ADMIN_CMD procedure
@@ -123,4 +212,3 @@ ORDER BY INDCARD DESC;
 -- 
 -- ADMIN_CMDs 
 -- https://www.ibm.com/support/knowledgecenter/SS6NHC/com.ibm.swg.im.dashdb.sql.rtn.doc/doc/r0052897.html?pos=2
-```
