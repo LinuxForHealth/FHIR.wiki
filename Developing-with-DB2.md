@@ -7,3 +7,13 @@ in addition to db2 docker(like install and use db2 in vm or local machine) or ab
 
 
 # Gotchas
+
+## DB2 Multitenant: Using TENANT_ID in a Query
+
+## DB2 Container using Bash
+
+
+## DB2 Container needs a Restart: SQLCODE=-930, SQLSTATE=57011
+If you see "[SQL0930N There is not enough storage available to process the statement.](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.messages.sql.doc/com.ibm.db2.luw.messages.sql.doc-gentopic4.html#sql0930n)", it's an indication that you need to restart the container. 
+
+db2 "SELECT DISTINCT TABSCHEMA FROM SYSCAT.TABLES;"
