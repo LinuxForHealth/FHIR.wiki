@@ -13,7 +13,7 @@ in addition to db2 docker(like install and use db2 in vm or local machine) or ab
 ## DB2 Container using Bash
 
 ## DB2 Container needs a Restart: SQLCODE=-289, SQLSTATE=57011
-If you hit a memory constrained situation, you see the above SQL Code and State - check your memory on your system, and boost your docker resources if needed. 
+If you hit a memory constrained situation, you see the above SQL Code and State - check your memory on your system, and boost your docker resources if needed (and restart docker). 
 
 ## DB2 Container needs a Restart: SQLCODE=-930, SQLSTATE=57011
 If you see "[SQL0930N There is not enough storage available to process the statement.](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.messages.sql.doc/com.ibm.db2.luw.messages.sql.doc-gentopic4.html#sql0930n)", it's an indication that you need to restart the container. 
