@@ -17,3 +17,12 @@ in addition to db2 docker(like install and use db2 in vm or local machine) or ab
 If you see "[SQL0930N There is not enough storage available to process the statement.](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.messages.sql.doc/com.ibm.db2.luw.messages.sql.doc-gentopic4.html#sql0930n)", it's an indication that you need to restart the container. 
 
 db2 "SELECT DISTINCT TABSCHEMA FROM SYSCAT.TABLES;"
+
+Most likely you have built or created a db2 instance without the right memory allocation or trial license. 
+
+```
+# Set the instance_memory and enable to 90 days trail license to avoid memory allocation failures.
+#/opt/ibm/db2/V11.5/adm/db2licm -r db2dec && /opt/ibm/db2/V11.5/adm/db2licm -a /var/db2/db2trial.lic
+echo “Adding the 90-day trial license...”
+/opt/ibm/db2/V11.5/adm/db2licm -a /var/db2/db2trial.lic
+```
