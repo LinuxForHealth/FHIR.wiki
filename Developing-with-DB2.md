@@ -31,4 +31,5 @@ echo “Adding the 90-day trial license...”
 If you need to reorg and runstats on the local db2, you should refer to the [guide](http://www.dbatodba.com/db2/how-to-do/how-to-run-reorg-reorgchk-and-runstat-on-all-tables-in-a-database) which provides some handy scripts for executing across all tables. 
 
 
-# SQLCODE=-289, SQLSTATE=57011
+# DB2 Container needs a Restart: SQLCODE=-289, SQLSTATE=57011
+If you hit a memory constrained situation, you see the above SQL Code and State - check your memory on your system, and boost your docker resources if needed. 
