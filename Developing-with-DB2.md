@@ -26,3 +26,6 @@ Most likely you have built or created a db2 instance without the right memory al
 echo “Adding the 90-day trial license...”
 /opt/ibm/db2/V11.5/adm/db2licm -a /var/db2/db2trial.lic
 ```
+
+# Reorg and Run Stats
+If you need to reorg and runstats on the local db2, you should refer to the [guide](http://www.dbatodba.com/db2/how-to-do/how-to-run-reorg-reorgchk-and-runstat-on-all-tables-in-a-database) which provides some handy scripts for executing across all tables. 
