@@ -29,3 +29,6 @@ echo “Adding the 90-day trial license...”
 
 # Reorg and Run Stats
 If you need to reorg and runstats on the local db2, you should refer to the [guide](http://www.dbatodba.com/db2/how-to-do/how-to-run-reorg-reorgchk-and-runstat-on-all-tables-in-a-database) which provides some handy scripts for executing across all tables. 
+
+
+# SQLCODE=-289, SQLSTATE=57011
