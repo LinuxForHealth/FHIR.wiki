@@ -26,6 +26,7 @@ The admin `FHIR_ADMIN` and data schemas are deployed to the default tablespace -
 | Type: TOKEN | 1K | x Each Parameter Value Extracted | * |
 | Type: COMPOSITES | 2K | x Each Parameter Value Extracted | * |
 | Type: LOCATION LAT/LNG | 2K | x Each Parameter Value Extracted | * |
+| **Transaction Log** | Resource(Data,Index) + SUM(Parameter Value Extracted) | x Total Concurrent Transactions and Resources | * |
 
 The resource is compressed into a `data` blob on disk. The compression rate is at best 10x. 
 
