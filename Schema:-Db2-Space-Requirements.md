@@ -16,7 +16,8 @@ The admin `FHIR_ADMIN` and data schemas are deployed to the default tablespace -
 | Tablespace: `FHIR_TS` <br> Schema Data Defintion | 900M-1000M | x Each Additional Data Schema | `*` |
 | Tenant Data: <br> Tablespace and Partition - `TS_TENANTX` | 900M-1000M | x Each Data Schema | `*` |
 | **Tenant Data** | | | |
-| **Resource** | .5 K (5K uncompressed) (10x comrpession rate) | x Each Resource | * |
+| **Resource** | .5K (5K uncompressed) (10x compression rate) | x Each Resource | * |
+| **Resource Index** | 2K | x Each Resource | * |
 | **Parameters Values Table and Index:**  | | |
 | Type: NUMBER | 3K-5K | x Each Parameter Value Extracted | * |
 | Type: QUANTITY | 3K | x Each Parameter Value Extracted | * |
@@ -132,6 +133,12 @@ SELECT TRIM(T.tbspace) AS TBSPACE, U.TBSP_ID, U.TBSP_TOTAL_PAGES,
 FROM SYSIBMADM.TBSP_UTILIZATION U 
 INNER JOIN SYSCAT.TABLESPACES T 
 ON (U.TBSP_ID = T.tbspaceid)
+```
+
+### Check Transaction Log Size
+
+``` sql
+select total_log_used_kb/1024/1024 AS USED_GB,total_log_available_kb/1024/1024 AS AVAILABLE_GB from sysibmadm.log_utilization;
 ```
 
 **Links**
