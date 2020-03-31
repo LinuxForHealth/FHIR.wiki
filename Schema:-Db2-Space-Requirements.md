@@ -1,6 +1,6 @@
 # DB2 Space Requirements for the IBM FHIR Server Schema
 
-The following document outlines how to calculate the space requirements for the IBM FHIR Server and the corresponding FHIR Resources. 
+This page is intended as a guide to provide an APPROXIMATION of the space requirements. The following document outlines how to calculate the space requirements for the IBM FHIR Server and the corresponding FHIR Resources. 
 
 At the start, the FHIR database is formed of the database catalog `SYSCATSPACE`, the default tempspace `TEMPSPACE1`, the default userspace `USERSPACE1` and the `SYSTOOLSPACE`.
 
