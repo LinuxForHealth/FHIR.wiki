@@ -139,7 +139,9 @@ ON (U.TBSP_ID = T.tbspaceid)
 ### Check Transaction Log Size
 
 ``` sql
-select total_log_used_kb/1024/1024 AS USED_GB,total_log_available_kb/1024/1024 AS AVAILABLE_GB from sysibmadm.log_utilization;
+select total_log_used_kb/1024/1024 AS USED_GB,
+    total_log_available_kb/1024/1024 AS AVAILABLE_GB 
+from sysibmadm.log_utilization;
 ```
 
 **Links**
