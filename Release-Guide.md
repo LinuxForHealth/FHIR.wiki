@@ -16,3 +16,7 @@ The packages are uploaded from BinTray using a token stored in the [Repository -
 ## Website
 - Confirm the Javadocs are Posted
 - Confirm the Site is updated with relevant details
+
+## Communication
+- Announce on Zulip
+- Announce on Slack 
