@@ -17,6 +17,9 @@ The packages are uploaded from BinTray using a token stored in the [Repository -
 - Confirm the Javadocs are Posted
 - Confirm the Site is updated with relevant details
 
+## Changelog
+- Create Change Log using https://keepachangelog.com/en/1.0.0/
+
 ## Communication
 - Announce on Zulip
 - Announce on Slack 
