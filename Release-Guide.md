@@ -24,6 +24,12 @@ The packages are uploaded from BinTray using a token stored in the [Repository -
   - `fhir-swagger-generator-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-swagger-generator
   - NOTE 1: the bintray files tab is SLOW; open all three in different tabs and then give them a minute to load
   - NOTE 2: I usually add these files to the `featured downloads` section in bintray while I'm at it
+
+## Communication
+- Announce on Zulip
+- Announce on Slack 
+
+## Draft the next release
 - Create a draft release for the next release, using the following template which is based on https://keepachangelog.com/en/1.0.0/, replacing `YOUR_VERSION_HERE` with the version tag you expect to use.
 
 ```
@@ -63,9 +69,3 @@ Usage is documented in the corresponding README files:
 
 For Maven users, all project binaries are posted to BinTray with a version of YOUR_VERSION_HERE.
 ```
-
-## Communication
-- Announce on Zulip
-- Announce on Slack 
-
-## Draft the next release
