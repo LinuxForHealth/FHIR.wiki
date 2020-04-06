@@ -18,6 +18,7 @@ The packages are uploaded from BinTray using a token stored in the [Repository -
 
 ## Release
 - Review and summarize the Release description at https://github.com/IBM/FHIR/releases
+  - Especially check the version tag (e.g. `YOUR_VERSION_HERE` in the template below) on all the downloads in the "Using the release" section
 - Download the artifacts from bintray and upload them to the GitHub Release
   - `fhir-server-distribution.zip` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-install
   - `fhir-persistence-schema-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-persistence-schema
