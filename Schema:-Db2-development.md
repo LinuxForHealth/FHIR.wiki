@@ -4,10 +4,10 @@ This document helps guide developers get up and running with the IBM FHIR Server
 
 # Using a Local Docker Container
 
-Use the following dockerfile from this folder [fhir-install/docker](https://github.com/IBM/FHIR/blob/master/fhir-install/docker/Dockerfile-db2). 
+Use the following dockerfile from this folder [build](https://github.com/IBM/FHIR/blob/master/build/docker/db2/Dockerfile). 
 
 ``` shell
-docker build -t fhirdb Dockerfile-db2 --squash
+docker build -t fhirdb Dockerfile --squash
 ```
 
 If you create the Db2 container without the above Dockerfile, please be sure to do the following: 
