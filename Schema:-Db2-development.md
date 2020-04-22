@@ -126,11 +126,11 @@ or socket output stream.  Error location: Reply.fill() - socketInputStream.read 
 
 Check the fhir-server-config.json for port 50000 or 50001
 
-You may have to import the certificate. 
+You may have to import the certificate. Be sure to select yes
 
 ```
-openssl s_client -connect my-db2:443 2>&1 < /dev/null | sed -n '/-----BEGIN/,/-----END/p' > inter.arm
-keytool -import -resources/security/fhirTruststore.jks -alias my-db2-server -file inter.arm -keystore resources/security/fhirTruststore.jks -trustcacerts
+openssl s_client -connect mydb:443 2>&1 < /dev/null | sed -n '/-----BEGIN/,/-----END/p' > inter.arm
+keytool -import -alias my-db2-server -file inter.arm -keystore resources/security/fhirTruststore.jks -trustcacerts
 ```
 
 ## Db2 SSL Truststore missing certificates
