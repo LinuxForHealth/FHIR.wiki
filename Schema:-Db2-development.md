@@ -142,6 +142,8 @@ or socket output stream.  Error location: Reply.fill() - socketInputStream.read 
 
 Make sure your truststore has the intermediate certificates for your Db2 instance. 
 
+If you are using docker, set the environment variable `SEC_TLS_TRUSTDEFAULTCERTS=true`
+
 # References
 
 Please use these references to address questions beyond those covered in this wiki page: 
