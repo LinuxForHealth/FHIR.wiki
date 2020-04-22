@@ -115,6 +115,25 @@ echo “Adding the 90-day trial license...”
 
 If you need to reorg and runstats on the local db2, you should refer to the [guide](http://www.dbatodba.com/db2/how-to-do/how-to-run-reorg-reorgchk-and-runstat-on-all-tables-in-a-database) which provides some handy scripts for executing across all tables. 
 
+## Db2 SSL Port not set
+
+```
+[4/22/20 15:58:32:330 IST] 0000025c com.ibm.fhir.persistence.jdbc.dao.impl.FHIRDbDAOImpl         E Failure acquiring connection for datasource: jdbc/fhirProxyDataSource [probeId=a-e9-91-2a-b3061cec-5295-437f-8678-d4f50a4277a1]
+java.sql.SQLNonTransientException: [jcc][t4][2030][11211][4.26.14] A communication error occurred during operations on the connection's underlying socket, socket input stream, 
+or socket output stream.  Error location: Reply.fill() - socketInputStream.read (-1).  Message: Remote host closed connection during handshake. ERRORCODE=-4499, SQLSTATE=08001 DSRA0010E: SQL State = 08001, Error Code = -4,499
+	at com.ibm.db2.jcc.am.b7.a(b7.java:338)
+```
+
+Check the fhir-server-config.json for port 50000 or 50001
+
+## Db2 SSL Truststore missing certificates
+
+```
+[4/22/20 16:26:27:613 IST] 00000041 com.ibm.ws.logging.internal.impl.IncidentImpl                I FFDC1015I: An FFDC Incident has been created: "com.ibm.db2.jcc.am.DisconnectNonTransientConnectionException: [jcc][t4][2030][11211][4.26.14] A communication error occurred during operations on the connection's underlying socket, socket input stream, 
+or socket output stream.  Error location: Reply.fill() - socketInputStream.read (-1).  Message: com.ibm.jsse2.util.h: PKIX path building failed: com.ibm.security.cert.IBMCertPathBuilderException: unable to find valid certification path to requested target. ERRORCODE=-4499, SQLSTATE=08001 com.ibm.ws.rsadapter.impl.DatabaseHelper 1298" at ffdc_20.04.22_16.26.27.0.log
+```
+
+Make sure your truststore has the intermediate certificates for your Db2 instance. 
 
 # References
 
