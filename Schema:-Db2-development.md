@@ -144,6 +144,19 @@ Make sure your truststore has the intermediate certificates for your Db2 instanc
 
 If you are using docker, set the environment variable `SEC_TLS_TRUSTDEFAULTCERTS=true`
 
+## Db2 Check Credentials
+If you suspect a specific set of tables are missing or have invalid credentials, look for the RESOURCE and the PATIENT. 
+
+``` sql
+SELECT
+    *
+FROM
+    SYSIBM.SYSTABAUTH
+WHERE
+    TTNAME LIKE 'PATIENT%'
+    AND TCREATOR = 'FHIRDATA' 
+```
+
 # References
 
 Please use these references to address questions beyond those covered in this wiki page: 
