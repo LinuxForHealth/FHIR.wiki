@@ -1,13 +1,15 @@
 # Bintray
 The IBM FHIR Server's packages are posted to [BinTray](https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases?tab=packages).  Each package is manually registered as a package.  That means you need to manually add a package via the UI for any new modules that were added to the project.
 
-The packages are uploaded from BinTray using a token stored in the [Repository - Secret](https://github.com/IBM/FHIR/settings/secrets) settings. 
+The packages are automatically uploaded to BinTray using a token stored as a [Repository Secret](https://github.com/IBM/FHIR/settings/secrets). 
 
 ***
 
 # **Checklist**
 ## BinTray
-- Are all the new projects registered as packages? 
+- Are all the new projects registered as packages?
+  - Check for any pull requests or issues with the label "new-module"
+  - Think about whether there might be a new module that was not labeled (and encourage the author to use the label)
 
 ## Maven
 - Snapshot Updated
