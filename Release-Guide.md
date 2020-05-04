@@ -8,7 +8,7 @@ The packages are automatically uploaded to BinTray using a token stored as a [Re
 # **Checklist**
 ## BinTray
 - Are all the new projects registered as packages?
-  - Check for any pull requests or issues with the label "new-module"
+  - Check for any pull requests or issues with the label ["new-module"](https://github.com/IBM/FHIR/issues?q=label%3Anew-module)
   - Think about whether there might be a new module that was not labeled (and encourage the author to use the label)
 
 ## Maven
