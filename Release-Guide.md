@@ -72,3 +72,5 @@ Usage is documented in the corresponding README files:
 
 For Maven users, all project binaries are posted to BinTray with a version of YOUR_VERSION_HERE.
 ```
+
+When you upload the `fhir-server-distribution.zip` that is archived on the tag release is double zipped, when you upload to the release you MUST first unzip so there is a single zip.  This is a workaround for https://github.com/actions/upload-artifact/issues/39
