@@ -11,6 +11,9 @@ The packages are automatically uploaded to BinTray using a token stored as a [Re
   - Check for any pull requests or issues with the label ["new-module"](https://github.com/IBM/FHIR/issues?q=label%3Anew-module)
   - Think about whether there might be a new module that was not labeled (and encourage the author to use the label)
 
+## Build
+- In `build/docker/download-schema-jar.sh`, make sure `SCHEMA_VERSION` is set to the previous release. This will ensure that the migration is tested from the previous schema version.
+
 ## Maven
 - Snapshot Updated
 
@@ -22,17 +25,20 @@ The packages are automatically uploaded to BinTray using a token stored as a [Re
 - Review and summarize the Release description at https://github.com/IBM/FHIR/releases
   - Especially check the version tag (e.g. `YOUR_VERSION_HERE` in the template below) on all the downloads in the "Using the release" section
 - Download the artifacts from bintray and upload them to the GitHub Release
-  - `fhir-server-distribution.zip` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-install
+  - `fhir-server-distribution.zip` from the CI build artifacts
   - `fhir-persistence-schema-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-persistence-schema
   - `fhir-swagger-generator-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-swagger-generator
   - NOTE 1: the bintray files tab is SLOW; open all three in different tabs and then give them a minute to load
   - NOTE 2: I usually add these files to the `featured downloads` section in bintray while I'm at it
+
+When you upload the `fhir-server-distribution.zip` that is archived on the tag release is double zipped, when you upload to the release you MUST first unzip so there is a single zip.  This is a workaround for https://github.com/actions/upload-artifact/issues/3 and https://github.com/actions/upload-artifact/issues/14
 
 ## Communication
 - Announce on Zulip
 - Announce on Slack 
 
 ## Draft the next release
+- Update `build/docker/download-schema-jar.sh`, make sure `SCHEMA_VERSION` is set to the previous release. This will ensure that the migration is tested from the previous schema version.
 - Create a draft release for the next release, using the following template which is based on https://keepachangelog.com/en/1.0.0/, replacing `YOUR_VERSION_HERE` with the version tag you expect to use.
 
 ```
@@ -72,5 +78,3 @@ Usage is documented in the corresponding README files:
 
 For Maven users, all project binaries are posted to BinTray with a version of YOUR_VERSION_HERE.
 ```
-
-When you upload the `fhir-server-distribution.zip` that is archived on the tag release is double zipped, when you upload to the release you MUST first unzip so there is a single zip.  This is a workaround for https://github.com/actions/upload-artifact/issues/3 and https://github.com/actions/upload-artifact/issues/14
