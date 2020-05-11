@@ -38,7 +38,7 @@ When you upload the `fhir-server-distribution.zip` that is archived on the tag r
 - Announce on Slack 
 
 ## Draft the next release
-- Update `build/docker/download-schema-jar.sh`, make sure `SCHEMA_VERSION` is set to the previous release. This will ensure that the migration is tested from the previous schema version.
+- Update `build/docker/download-schema-jar.sh` to set `SCHEMA_VERSION` the version that you just released. This will ensure that the migration is tested from the previous schema version.
 - Create a draft release for the next release, using the following template which is based on https://keepachangelog.com/en/1.0.0/, replacing `YOUR_VERSION_HERE` with the version tag you expect to use.
 
 ```
