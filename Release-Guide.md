@@ -14,7 +14,11 @@ The packages are automatically uploaded to BinTray using a token stored as a [Re
 ## Build
 - In `build/docker/download-schema-jar.sh`, make sure `SCHEMA_VERSION` is set to the previous release. This will ensure that the migration is tested from the previous schema version.
 
-If you have added a new Implementation Guide `fhir-ig`, you should update the `build/release/build.sh` and `fhir-validation/pom.xml` with the latest implementation guide and profile to support custom builds. also update fhir-validation/src/main/assembly/README.txt to indicate the snapshot details for the implementation guide
+If you have added a new Implementation Guide (`fhir-ig-*`), ensure the following steps were performed:
+- update `build/release/build.sh` and `fhir-validation/pom.xml` with the latest implementation guide maven profile to support custom validation assembly builds
+- add the new `fhir-ig-*` project as a dependency in `fhir-install/pom.xml` to pre-package it in the server
+- update `fhir-validation/src/main/assembly/README.txt` to indicate the version of the new implementation guide
+- update `docs/src/pages/guides/FHIRValidationGuide.md` to advertise our pre-packaged support for this new IG 
 
 ## Maven
 - Snapshot Updated
