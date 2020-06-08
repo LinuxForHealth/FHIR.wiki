@@ -31,10 +31,14 @@ This project will invoke the FHIR Server build. After the build, a zip installab
 Most of the core team is using Eclipse, but feel free to use anything you want.
 
 ### Importing to Eclipse
+
+**Note**: do not attempt to mix the Liberty Developer Tools with Spring Boot tools - they appear to conflict.
+
 If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2019-12/r/eclipse-ide-enterprise-java-developers) and installing the following plugins:
 * [**TestNG**](https://testng.org/doc/eclipse.html) or on TestNG On BinTray [UpdateSite](https://dl.bintray.com/testng-team/testng-eclipse/). Note as of this writing, you won't be able to use the Eclipse Marketplace to install TestNG, so instead use 'Help > Install New Software' for location 'https://dl.bintray.com/testng-team/testng-eclipse/', and install all items.
 * [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. 
 * [**Checkstyle configuration plugin for M2Eclipse**](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/), using use 'Help > Install New Software'. (also possible to install from 'Discover m2e connectors' dialog during project import)
+* [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting and code style templates linked at the bottom of the Style-Guide. Also, be sure to configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). 
 
 Once installed, navigate to Preferences and make the following changes:
 1. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`.
