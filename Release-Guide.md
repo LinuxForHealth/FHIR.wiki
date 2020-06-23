@@ -20,8 +20,24 @@ If you have added a new Implementation Guide (`fhir-ig-*`), ensure the following
 - update `fhir-validation/src/main/assembly/README.txt` to indicate the version of the new implementation guide
 - update `docs/src/pages/guides/FHIRValidationGuide.md` to advertise our pre-packaged support for this new IG 
 
-## Maven
-- Snapshot Updated
+When ready, check out the *master* branch and run the following:
+```sh
+git tag [major].[minor].[patch]
+git push --tags
+```
+
+This will kickoff the following workflows in github actions:
+- Build and Release
+- Javadocs Build for Site
+
+Monitor the actions for success (usually over an hour).
+
+## BinTray
+- Ensure that all artifacts (jars, sources jars, test jars, poms, and zips) were uploaded with success
+- Publish them
+
+## DockerHub
+- Ensure the latest image is now listed at https://hub.docker.com/r/ibmcom/ibm-fhir-server/tags
 
 ## Website
 - Confirm the Javadocs are Posted
