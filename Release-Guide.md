@@ -62,6 +62,11 @@ When you upload the `fhir-server-distribution.zip` that is archived on the tag r
 ## Draft the next release
 - Update `build/docker/download-schema-jar.sh` to set `SCHEMA_VERSION` the version that you just released. This will ensure that the migration is tested from the previous schema version.
 - Increment the patch version in all the pom.xml files. We may chose to bump the major or minor version numbers later, but for now just do the patch. Eventually, we'd like to version each module independently and this step will go away.
+```
+PREVIOUS=4.3.1-SNAPSHOT
+NEXT=4.3.2-SNAPSHOT
+find . -iname pom.xml -not -path '**/target/*' -exec sed -i '' s/${PREVIOUS}/${NEXT}/g {} +
+```
 - Create a draft release for the next release, using the following template which is based on https://keepachangelog.com/en/1.0.0/, replacing `YOUR_VERSION_HERE` with the version tag you expect to use (e.g. bumping the patch number from the release you just made).
 
 ```
