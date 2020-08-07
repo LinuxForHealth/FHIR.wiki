@@ -12,4 +12,5 @@
 
 ## Sources
 [OmniGraffle diagram source](Architecture.graffle) is in OmniGraffle.
+
 [Draw.io diagram source](FHIRServerDiagram-detailed.xml) is source for Draw.io.
