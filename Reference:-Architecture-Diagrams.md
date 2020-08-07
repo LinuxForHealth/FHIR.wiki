@@ -1,8 +1,15 @@
 # Architecture Diagrams
 
+## OmniGraffle
+
 ![system-architecture.png](architecture/system-architecture.png)
 
 ![logical-architecture.png](architecture/logical-architecture.png)
 
-## Source
-[Source](Architecture.graffle) is in OmniGraffle. 
+## Draw.io
+
+![FHIRServerDiagram-detailed.svg](architecture/FHIRServerDiagram-detailed.svg)
+
+## Sources
+[OmniGraffle diagram source](Architecture.graffle) is in OmniGraffle.
+[Draw.io diagram source](FHIRServerDiagram-detailed.xml) is source for Draw.io.
