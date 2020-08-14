@@ -77,6 +77,8 @@ It is acceptable to use one comment for a group of related members if their purp
 if (test) {
     x++;
     doSomething();
+} else {
+    doSomethingElse();
 }
 
 // DON'T:
