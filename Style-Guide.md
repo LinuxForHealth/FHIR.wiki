@@ -103,14 +103,11 @@ This benefits downstream log processing tools.
 ```
 try {
     doSomething();
-}
-catch (SpecificException x) {
+} catch (SpecificException x) {
     cleanUpTheMess();
-}
-catch (MoreGeneralException x) {
+} catch (MoreGeneralException x) {
     cleanUpSomeMore();
-}
-finally {
+} finally {
     logger.exiting("foo");
 }
 ```
