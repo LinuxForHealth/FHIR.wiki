@@ -1,4 +1,4 @@
-Welcome to the IBM FHIR Server wiki!
+Welcome to the IBM® FHIR® Server wiki!
 
 These pages are intended to serve project developers, both the core team and contributors.
 
