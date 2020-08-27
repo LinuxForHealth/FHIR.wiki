@@ -10,6 +10,8 @@
 
 ![FHIRServerDiagram-detailed.svg](architecture/FHIRServerDiagram-detailed.svg)
 
+![FHIRServerDiagram-detailed-withBulk.png](architecture/FHIRServerDiagram-detailed-withBulk.png)
+
 ## Sources
 [OmniGraffle diagram source](Architecture.graffle) is in OmniGraffle.
 
