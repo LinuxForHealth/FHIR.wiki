@@ -65,7 +65,7 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 2. Once done installing, navigate to `servers/fhir-server/apps` and delete the apps contained in the folders.  We're going to replace them with the apps from Eclipse.
 3. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed.
 4. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime/servers/fhir-server/config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`. (if the server is running, you will need to stop and re-start it)
-5. From eclipse, copy `fhir-operation/target/fhir-operation-4.0.1-SNAPSHOT-tests.jar` to `Liberty Runtime/servers/userlib/`. (if the server is running, you will need to stop and re-start it)
+5. From eclipse, copy `fhir-operation/target/fhir-operation-4.0.1-SNAPSHOT-tests.jar` to `Liberty Runtime/servers/userlib/`. (if the server is running, you will need to stop and re-start it) Note, 4.0.1-SNAPSHOT was the latest at time of writing. 
 
 ### Running the server
 Once configured, you can start and stop the server from the Servers view.
