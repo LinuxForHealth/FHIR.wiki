@@ -25,7 +25,7 @@ This project contains every FHIR R4 example from the spec along with additional 
 
 2. `mvn clean install -f fhir-parent`
 
-This project will invoke the FHIR Server build. After the build, a zip installable will be available under `fhir-install/target`.  Alternatively, you can build a docker image from the installable by running `Docker build .` from `fhir-install`.
+This project will invoke the FHIR Server build. After the build, a zip installable will be available under `fhir-install/target`.  Alternatively, you can build a docker image from the installable by running `docker build .` from `fhir-install`.
 
 ## Import to your IDE / editor of choice
 Most of the core team is using Eclipse, but feel free to use anything you want.
