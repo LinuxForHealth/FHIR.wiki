@@ -43,6 +43,13 @@ Monitor the actions for success (usually over an hour).
 - Confirm the Javadocs are Posted
 - Confirm the Site is updated with relevant details
 
+## Security 
+- Generate a PR with a minor change to an MD file, and label it `ci-skip` and `security`
+- Let the Security Scan Run 
+- Once complete... 
+- Check the AppScan Report - https://cloud.appscan.com/AsoCUI/serviceui/main/myapps/oneapp/c4658cf4-e742-4410-99d4-d1c4084b856e/
+- Check the Latest Dockle and Trivy Report
+
 ## Release
 - Review and summarize the Release description at https://github.com/IBM/FHIR/releases
   - Especially check the version tag (e.g. `YOUR_VERSION_HERE` in the template below) on all the downloads in the "Using the release" section
