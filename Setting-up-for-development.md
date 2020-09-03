@@ -41,7 +41,7 @@ After the build completes, you can navigate `fhir-install/target` to find the zi
 `docker build fhir-install`.
 
 ## Import to your IDE / editor of choice
-Most of the core team is using Eclipse, but feel free to use anything you want.
+The team is using Eclipse, but feel free to use anything you want.
 
 ### Importing to Eclipse
 
