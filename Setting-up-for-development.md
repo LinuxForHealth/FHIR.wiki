@@ -2,7 +2,8 @@
   * [Java 8](#java-8-or-above)
   * [Maven](#maven) 
   * [Git Tools](#git-tools) 
-  * [Docker](#docker) 
+  * [Docker](#docker) _Optional_
+  * [Eclipse](#eclipse) _Optional_
 * [Build the code](#build-the-code)
 * [Importing to Eclipse](#importing-to-eclipse)
 * [Running from Eclipse](#running-from-eclipse)
@@ -21,6 +22,8 @@ To download this repository or a fork, you should have Git Tools installed.  Dow
 
 ## Docker
 Optional: If you intend to use IBM FHIR Server in a docker container or build the docker image.  It's recommended you install [Docker Desktop](https://www.docker.com/products/docker-desktop).
+
+## Eclipse
 
 ## Build the code
 Git fork and clone the IBM FHIR Server repository following the [GitHub Standard Fork & Pull Request Workflow](https://gist.github.com/Chaser324/ce0505fbed06b947d962).  For instance, `git clone git@github.com:<myuser>/FHIR.git` where `<myuser>` is your GitHub user or GitHub organization.
