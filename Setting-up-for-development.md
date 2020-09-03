@@ -91,6 +91,7 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 4. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime/servers/fhir-server/config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`. (if the server is running, you will need to stop and re-start it)
 5. From eclipse, copy `fhir-operation/target/fhir-operation-4.4.0-SNAPSHOT-tests.jar` to `Liberty Runtime/servers/fhir-server/userlib/`. (if the server is running, you will need to stop and re-start it) Note, 4.4.0-SNAPSHOT was the latest at time of writing. 
 6. Right Click on the Liberty Server > Add and Remove > Add all the War files to the server
+7. Update your Liberty server's XML with the `webApplication` (around line 57 https://github.com/IBM/FHIR/blob/8ffbc8ba7cba4c98830a00b253c8349d6a56448c/fhir-server/liberty-config/server.xml#L57 )
 
 ### Running the server
 Once configured, you can start and stop the server from the Servers view.
