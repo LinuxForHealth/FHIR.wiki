@@ -32,7 +32,7 @@ Download [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/do
 
 * [**TestNG**](https://testng.org/doc/eclipse.html) - Use 'Help > Install New Software', Enter into the Work with field, the following [https://dl.bintray.com/testng-team/testng-eclipse/](https://dl.bintray.com/testng-team/testng-eclipse/), and install all items.
 * [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. 
-* [**Checkstyle configuration plugin for M2Eclipse**](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/), using use 'Help > Install New Software'. (also possible to install from 'Discover m2e connectors' dialog during project import)
+* [**Checkstyle configuration plugin for M2Eclipse**](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/), using use 'Help > Install New Software'. Link to [Update Site](https://m2e-code-quality.github.io/m2e-code-quality-p2-site/)
 * [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting and code style templates linked at the bottom of the Style-Guide. Also, be sure to configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). You will need to import the Style Guide for each unique workspace.
 
 Once installed, navigate to Preferences and make the following changes:
