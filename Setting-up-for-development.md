@@ -39,9 +39,13 @@ Once installed, navigate to Preferences and make the following changes:
 
     This step speeds up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
 
-2. Import the Style Guide [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting and code style templates linked at the bottom of the Style-Guide. Also, be sure to configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). You will need to import the Style Guide for each unique workspace.
+2. Import the Style Guide [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting. Click Eclipse > Preference. Click on Java > Code Style > Formatter. Import the Style Guide - [TeamRules.xml](https://raw.githubusercontent.com/wiki/IBM/FHIR/TeamRules.xml) You will need to import the Style Guide for each unique Eclipse workspace. 
 
-You are now ready to build the code, setup OpenLiberty and import the projects.
+4. Configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). 
+
+5. Import the Code Template Click Eclipse > Preference. Click on Java > Code Style > Code Template. Import the Template - [Template.xml](https://raw.githubusercontent.com/wiki/IBM/FHIR/codetemplates.xml) 
+
+You are now ready to build the code, setup Open Liberty and import the projects.
 
 ## Build the code
 Git fork and clone the IBM FHIR Server repository following the [GitHub Standard Fork & Pull Request Workflow](https://gist.github.com/Chaser324/ce0505fbed06b947d962).  For instance, `git clone git@github.com:<myuser>/FHIR.git` where `<myuser>` is your GitHub user or GitHub organization.
