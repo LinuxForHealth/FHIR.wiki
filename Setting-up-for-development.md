@@ -24,6 +24,23 @@ To download this repository or a fork, you should have Git Tools installed.  Dow
 Optional: If you intend to use IBM FHIR Server in a docker container or build the docker image.  It's recommended you install [Docker Desktop](https://www.docker.com/products/docker-desktop).
 
 ## Eclipse
+Optional: If you want or do use Eclipse. 
+
+**Note**: do not attempt to mix the Liberty Developer Tools with Spring Boot tools - they appear to conflict.
+
+Download [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2020-06/r/eclipse-ide-enterprise-java-developers) and install the following plugins:
+
+* [**TestNG**](https://testng.org/doc/eclipse.html) or on TestNG On BinTray [UpdateSite](https://dl.bintray.com/testng-team/testng-eclipse/). Note as of this writing, you won't be able to use the Eclipse Marketplace to install TestNG, so instead use 'Help > Install New Software' for location 'https://dl.bintray.com/testng-team/testng-eclipse/', and install all items.
+* [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. 
+* [**Checkstyle configuration plugin for M2Eclipse**](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/), using use 'Help > Install New Software'. (also possible to install from 'Discover m2e connectors' dialog during project import)
+* [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting and code style templates linked at the bottom of the Style-Guide. Also, be sure to configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). You will need to import the Style Guide for each unique workspace.
+
+Once installed, navigate to Preferences and make the following changes:
+1. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`.
+
+    This step speeds up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
+
+You are now ready to build the code, setup OpenLiberty and import the projects.
 
 ## Build the code
 Git fork and clone the IBM FHIR Server repository following the [GitHub Standard Fork & Pull Request Workflow](https://gist.github.com/Chaser324/ce0505fbed06b947d962).  For instance, `git clone git@github.com:<myuser>/FHIR.git` where `<myuser>` is your GitHub user or GitHub organization.
@@ -48,18 +65,6 @@ The team is using Eclipse; feel free to use anything you want.
 
 ### Importing to Eclipse
 
-**Note**: do not attempt to mix the Liberty Developer Tools with Spring Boot tools - they appear to conflict.
-
-If you use Eclipse, we recommend starting with the [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2019-12/r/eclipse-ide-enterprise-java-developers) and installing the following plugins:
-* [**TestNG**](https://testng.org/doc/eclipse.html) or on TestNG On BinTray [UpdateSite](https://dl.bintray.com/testng-team/testng-eclipse/). Note as of this writing, you won't be able to use the Eclipse Marketplace to install TestNG, so instead use 'Help > Install New Software' for location 'https://dl.bintray.com/testng-team/testng-eclipse/', and install all items.
-* [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. 
-* [**Checkstyle configuration plugin for M2Eclipse**](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/), using use 'Help > Install New Software'. (also possible to install from 'Discover m2e connectors' dialog during project import)
-* [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting and code style templates linked at the bottom of the Style-Guide. Also, be sure to configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). 
-
-Once installed, navigate to Preferences and make the following changes:
-1. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`.
-
-    This step speeds up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
 
 2. Import the projects as `Existing Maven Projects` and M2Eclipse will configure the projects. (import all projects)
 
