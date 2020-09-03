@@ -1,6 +1,7 @@
 * [Prereqs](#prereqs)
   * [Java 8](#java-8-or-above)
   * [Maven](#maven) 
+  * [Git Tools](#git-tools) 
 * [Build the code](#build-the-code)
 * [Importing to Eclipse](#importing-to-eclipse)
 * [Running from Eclipse](#running-from-eclipse)
