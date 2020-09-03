@@ -72,7 +72,7 @@ The IBM FHIR Server team is using Eclipse; feel free to use anything you want wh
 
 1. Import the Projects - File > Import > Maven > `Existing Maven Projects` and M2Eclipse configures the projects. (import all projects from the repository).
 
-2. Delete the extraneous EAR projects for each project used in the FHIR server webapps. There is a [Liberty Tools issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) which leads to the automatic creation of extraneous. These projects are only generated a single time and should be deleted from your system (delete all EAR projects). 
+2. Delete the extraneous EAR projects for each project used in the FHIR server webapps. There is a [Liberty Tools issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) which leads to the automatic creation of extraneous. These projects are only generated a single time and should be deleted from your system (delete all EAR projects). Note, these may not appear until you add the war files to the Open Liberty server in Eclipse.
 
 3. If you import fhir-tools, you may be prompted to fix the m2e connector for maven-plugin-plugin. The error details are: `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-plugin-plugin:3.6.0:descriptor (execution: mojo-descriptor, phase: process-classes)`
 * In this case, it is recommended you 'Setup Maven plugin connectors', and click Finish. 
