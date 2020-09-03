@@ -66,20 +66,18 @@ After the build completes, you can navigate `fhir-install/target` to find the zi
 `docker build fhir-install`.
 
 ## Import to your IDE / editor of choice
-The team is using Eclipse; feel free to use anything you want.
+The IBM FHIR Server team is using Eclipse; feel free to use anything you want while honoring the Style Guide and Code Template.
 
 ### Importing to Eclipse
 
+1. Import the Projects - File > Import > Maven > `Existing Maven Projects` and M2Eclipse configures the projects. (import all projects from the repository).
 
-2. Import the projects as `Existing Maven Projects` and M2Eclipse will configure the projects. (import all projects)
+2. Delete the extraneous EAR projects for each project used in the FHIR server webapps. There is a [Liberty Tools issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) which leads to the automatic creation of extraneous. These projects are only generated a single time and should be deleted from your system (delete all EAR projects). 
 
-Note: (1) there is a [Liberty Tools issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) which leads to the automatic creation of extraneous EAR projects for each project used in a webapp. These projects are only generated a single time and should be deleted from your system (delete all EAR projects). 
+3. If you import fhir-tools, you may be prompted to fix the m2e connector for maven-plugin-plugin. The error details are: `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-plugin-plugin:3.6.0:descriptor (execution: mojo-descriptor, phase: process-classes)`
+* In this case, it is recommended you 'Setup Maven plugin connectors', and click Finish. 
 
-Note: (2) if you import fhir-tools, you may be prompted to fix the m2e connector for maven-plugin-plugin. The error details are: `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-plugin-plugin:3.6.0:descriptor (execution: mojo-descriptor, phase: process-classes)`
-
-In this case, it is recommended you 'Setup Maven plugin connectors', and click Finish. 
-
-Note: (3) If you are prompted to install the m2e connector for Checkstyle Plugin, please do install and setup. `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-checkstyle-plugin:3.1.0:check (execution: default, phase: validate)`
+4. If you are prompted to install the m2e connector for Checkstyle Plugin, please do install and setup. `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-checkstyle-plugin:3.1.0:check (execution: default, phase: validate)`
 
 ## Running from Eclipse
 To run the IBM FHIR Server from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
