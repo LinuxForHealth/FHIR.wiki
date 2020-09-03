@@ -2,6 +2,7 @@
   * [Java 8](#java-8-or-above)
   * [Maven](#maven) 
   * [Git Tools](#git-tools) 
+  * [Docker](#docker) 
 * [Build the code](#build-the-code)
 * [Importing to Eclipse](#importing-to-eclipse)
 * [Running from Eclipse](#running-from-eclipse)
@@ -18,6 +19,9 @@ The IBM FHIR Server is a multi-module Maven project. Any recent version of Maven
 ### Git Tools
 To download this repository or a fork, you should have Git Tools installed.  Download and install from [git-scm](https://git-scm.com/downloads).
 
+## Docker
+Optional: If you intend to use IBM FHIR Server in a docker container or build the docker image.  It's recommended you install [Docker Desktop](https://www.docker.com/products/docker-desktop).
+
 ## Build the code
 Git fork and clone the IBM FHIR Server repository following the [GitHub Standard Fork & Pull Request Workflow](https://gist.github.com/Chaser324/ce0505fbed06b947d962).  For instance, `git clone git@github.com:<myuser>/FHIR.git` where `<myuser>` is your GitHub user or GitHub organization.
 
@@ -25,11 +29,16 @@ Once cloned locally, execute the following from the root of the repository:
 
 1. `mvn clean install -f fhir-examples`
 
-This project contains every FHIR R4 example from the spec along with additional samples that we generate for our tests. Since it rarely changes, we kept it out of the main build for now. In the near future we'll have the build artifact available from some repository and this step can go away.
+The *fhir-examples* project contains every FHIR R4 spec examples, some FHIR Profile examples along with additional examples that we generate for our tests. Since it rarely changes, we kept it out of the main build for now.
 
 2. `mvn clean install -f fhir-parent`
 
-This project will invoke the FHIR Server build. After the build, a zip installable will be available under `fhir-install/target`.  Alternatively, you can build a docker image from the installable by running `docker build .` from `fhir-install`.
+This command invoke the IBM FHIR Server build with all of the tests. If you want to skip the tests, add ` -DskipTests`.
+
+After the build completes, you can navigate `fhir-install/target` to find the zip installable. 
+
+3. Optionally, once the build completes, you can build a docker image from the installable by running: 
+`docker build fhir-install`.
 
 ## Import to your IDE / editor of choice
 Most of the core team is using Eclipse, but feel free to use anything you want.
