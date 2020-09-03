@@ -33,12 +33,13 @@ Download [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/do
 * [**TestNG**](https://testng.org/doc/eclipse.html) - Use 'Help > Install New Software', Enter into the Work with field, the following [https://dl.bintray.com/testng-team/testng-eclipse/](https://dl.bintray.com/testng-team/testng-eclipse/), and install all items.
 * [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. 
 * [**Checkstyle configuration plugin for M2Eclipse**](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/), using use 'Help > Install New Software'. Link to [Update Site](https://m2e-code-quality.github.io/m2e-code-quality-p2-site/)
-* [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting and code style templates linked at the bottom of the Style-Guide. Also, be sure to configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). You will need to import the Style Guide for each unique workspace.
 
 Once installed, navigate to Preferences and make the following changes:
 1. Validation -> uncheck the `Build` checkbox next to `JSON Syntax Validator`, `JSON Validator`, `Open API 3.0 Validator`, and `XML Validator`.
 
     This step speeds up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
+
+2. Import the Style Guide [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting and code style templates linked at the bottom of the Style-Guide. Also, be sure to configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). You will need to import the Style Guide for each unique workspace.
 
 You are now ready to build the code, setup OpenLiberty and import the projects.
 
