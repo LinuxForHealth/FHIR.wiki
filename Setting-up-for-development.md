@@ -87,7 +87,7 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 
 1. From a terminal, execute `./install.sh` or `install.bat` depending on your platform. This will install OpenLiberty with a single server named "fhir-server".
 2. Once done installing, navigate to `wlp/usr/servers/fhir-server/apps` and delete the apps (`rm -f *.war`) contained in the folders.  We're going to replace them with the apps from Eclipse.
-3. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed.
+3. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed - `<your_path>/wlp`.
 4. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime/servers/fhir-server/config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`. (if the server is running, you will need to stop and re-start it)
 5. From eclipse, copy `fhir-operation/target/fhir-operation-4.4.0-SNAPSHOT-tests.jar` to `Liberty Runtime/servers/fhir-server/userlib/`. (if the server is running, you will need to stop and re-start it) Note, 4.4.0-SNAPSHOT was the latest at time of writing. 
 6. Right Click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
