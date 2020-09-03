@@ -21,7 +21,7 @@ To download this repository or a fork, you should have Git Tools installed.  Dow
 ## Build the code
 Git fork and clone the IBM FHIR Server repository following the [GitHub Standard Fork & Pull Request Workflow](https://gist.github.com/Chaser324/ce0505fbed06b947d962).  For instance, `git clone git@github.com:<myuser>/FHIR.git` where `<myuser>` is your GitHub user or GitHub organization.
 
-Once cloned locally, execute the following from the root of the project: 
+Once cloned locally, execute the following from the root of the repository: 
 
 1. `mvn clean install -f fhir-examples`
 
