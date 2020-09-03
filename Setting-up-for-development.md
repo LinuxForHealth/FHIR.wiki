@@ -95,7 +95,3 @@ Once configured, you can start and stop the server from the Servers view.
 With a running server on localhost:9443, navigate to `fhir-server-test/src/test/java`, right-click `testng.xml`, and Run As a TestNG Suite.
 
 Alternative endpoints and client settings can be configured at `fhir-server-test/src/test/resources/test.properties`.
-
-
-###
-FHIR® is the registered trademark of HL7 and is used with the permission of HL7.
