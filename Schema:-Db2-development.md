@@ -98,6 +98,28 @@ SELECT R.RESOURCE_ID, R.LOGICAL_RESOURCE_ID, R.VERSION_ID, R.LAST_UPDATED, R.IS_
 If you hit a memory constrained situation, you see the above SQL Code and State - check your memory on your system, and boost your docker resources if needed (and restart docker). 
 
 ## Db2 Container needs a Restart: SQLCODE=-930, SQLSTATE=57011
+The defaults on IBM Cloud is a small package cache size, once you run this the first transaction may fail, and then the cache should be fine. 
+
+-- When this parameter is set to -1, the value used to calculate the 
+-- page allocation is eight times the value specified for the maxappls 
+-- configuration parameter. The exception to this occurs if eight times 
+-- maxappls is less than 32. 
+-- In this situation, the default value of -1 will set pckcachesz to 32.
+
+```
+SELECT * FROM SYSIBMADM.DBCFG WHERE NAME='pckcachesz';
+CALL SYSPROC.ADMIN_CMD ('update db cfg for bludb using pckcachesz 3000 AUTOMATIC');
+SELECT * FROM SYSIBMADM.DBCFG WHERE NAME='pckcachesz';
+```
+
+-- https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.sql.rtn.doc/doc/r0052903.html
+```
+  SELECT FACILITY, RECTYPE, TIMESTAMP, IMPACT, SUBSTR(MSG,1, 50) AS MSG 
+  FROM TABLE (PD_GET_DIAG_HIST( 'MAIN', 'E', '', NULL, 
+    NULL ) ) AS T ;
+```
+
+
 If you see "[SQL0930N There is not enough storage available to process the statement.](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.messages.sql.doc/com.ibm.db2.luw.messages.sql.doc-gentopic4.html#sql0930n)", it's an indication that you need to restart the container. 
 
 db2 "SELECT DISTINCT TABSCHEMA FROM SYSCAT.TABLES;"
