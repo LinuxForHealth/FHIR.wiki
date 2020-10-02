@@ -90,7 +90,7 @@ COPY --chown=1001:0 overrides/ /opt/ol/wlp/usr/servers/fhir-server/configDropins
 ### Put the Configuration into a Volume
 Copy the existing [configurations](https://github.com/IBM/FHIR/tree/master/fhir-server/liberty-config/config/default) files to a local folder `<local_fhir_config_dir>`
 
-Create a folder for overrides on your local system `<local_liberty_overrides_dir>`
+Create a folder for server.xml overrides on your local system `<local_liberty_overrides_dir>`
 
 Run your Docker with the local folders mounted as volumes
 
