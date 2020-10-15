@@ -63,8 +63,8 @@ Monitor the actions for success (usually over an hour).
 When you upload the `fhir-server-distribution.zip` that is archived on the tag release is double zipped, when you upload to the release you MUST first unzip so there is a single zip.  This is a workaround for https://github.com/actions/upload-artifact/issues/3 and https://github.com/actions/upload-artifact/issues/14
 
 ## Communication
-- Announce on Zulip
-- Announce on Slack 
+- Announce on Zulip at https://chat.fhir.org/#narrow/stream/212434-ibm/topic/releases
+- Announce on Slack at #ibm-fhir
 
 ## Draft the next release
 - Update `build/docker/download-schema-jar.sh` to set `SCHEMA_VERSION` the version that you just released. This will ensure that the migration is tested from the previous schema version.
