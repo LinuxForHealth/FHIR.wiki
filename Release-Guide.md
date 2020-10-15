@@ -111,5 +111,5 @@ Usage is documented in the corresponding README files:
 * https://github.com/IBM/FHIR/tree/master/fhir-persistence-schema
 * https://github.com/IBM/FHIR/tree/master/fhir-swagger-generator
 
-For Maven users, all project binaries are posted to BinTray with a version of YOUR_VERSION_HERE.
+For Maven users, all project binaries are posted to BinTray with a version of `YOUR_VERSION_HERE`.
 ```
