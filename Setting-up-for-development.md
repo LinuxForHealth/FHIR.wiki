@@ -85,13 +85,13 @@ To run the IBM FHIR Server from Eclipse you must first install a Liberty Server.
 ### Installing the server
 After building the project, navigate to `fhir-install/target`, unzip `fhir-server-distribution.zip`, and enter the directory; then
 
-1. From a terminal, execute `./install.sh` or `install.bat` depending on your platform. This will install OpenLiberty with a single server named "fhir-server".
-2. Once done installing, navigate to `wlp/usr/servers/fhir-server/apps` and delete the apps (`rm -f *.war`) contained in the folders.  We're going to replace them with the apps from Eclipse.
-3. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed - `<your_path>/wlp`.
+1. From a terminal, execute `./install.sh <targetDir>` or `install.bat <targetDir>` depending on your platform. This will install OpenLiberty to that location with a single server named "fhir-server".
+2. Once done installing, navigate to `<targetDir>/wlp/usr/servers/fhir-server/apps` and delete the apps (`rm -f *.war`) contained in that directory.  We're going to replace them with the apps from Eclipse.
+3. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed - `<targetDir>/wlp`.
 4. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime/servers/fhir-server/config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`. (if the server is running, you will need to stop and re-start it)
-5. From eclipse, copy `fhir-operation-test/target/fhir-operation-test-4.4.0-SNAPSHOT-tests.jar` to `Liberty Runtime/servers/fhir-server/userlib/`. (if the server is running, you will need to stop and re-start it) Note, 4.4.0-SNAPSHOT was the latest at time of writing. 
-6. Right Click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
-7. Update your Liberty server's XML with the `webApplication` (around line 57 https://github.com/IBM/FHIR/blob/8ffbc8ba7cba4c98830a00b253c8349d6a56448c/fhir-server/liberty-config/server.xml#L57 )
+5. From eclipse, copy `fhir-operation-test/target/fhir-operation-test-<VERSION>-tests.jar` to `Liberty Runtime/servers/fhir-server/userlib/`, replacing VERSION with the current version. If the server is running, you will need to stop and re-start it.
+6. Right-click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
+7. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server/liberty-config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 58](https://github.com/IBM/FHIR/blob/8ffbc8ba7cba4c98830a00b253c8349d6a56448c/fhir-server/liberty-config/server.xml#L58).
 
 ### Running the server
 Once configured, you can start and stop the server from the Servers view.
