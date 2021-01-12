@@ -31,7 +31,7 @@ Optional: If you want or do use Eclipse.
 Download [Eclipse IDE for Enterprise Java Developers](https://www.eclipse.org/downloads/packages/release/2020-06/r/eclipse-ide-enterprise-java-developers) and install the following plugins:
 
 * [**TestNG**](https://testng.org/doc/eclipse.html) - Use 'Help > Install New Software', Enter into the Work with field, the following [https://dl.bintray.com/testng-team/testng-eclipse/](https://dl.bintray.com/testng-team/testng-eclipse/), and install all items.
-* [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. 
+* [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. **Note**: there is a [bad bug](https://github.com/OpenLiberty/open-liberty-tools/issues/407) which prevents the Liberty Developer Tools from working with eclipse 2020-09 / 2020-12; to mitigate you can use a development build as mentioned at https://github.com/OpenLiberty/open-liberty-tools/issues/407#issuecomment-748338203
 * [**Checkstyle configuration plugin for M2Eclipse**](http://m2e-code-quality.github.io/m2e-code-quality/site/latest/), using use 'Help > Install New Software'. Link to [Update Site](https://m2e-code-quality.github.io/m2e-code-quality-p2-site/)
 
 Once installed, navigate to Preferences and make the following changes:
