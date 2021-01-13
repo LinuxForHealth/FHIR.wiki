@@ -114,6 +114,8 @@ Executable jar files for the fhir-persistence-schema, fhir-swagger-generator, an
 Usage is documented in the corresponding README files:
 * https://github.com/IBM/FHIR/tree/master/fhir-persistence-schema
 * https://github.com/IBM/FHIR/tree/master/fhir-swagger-generator
+* https://github.com/IBM/FHIR/tree/master/fhir-bucket
+
 
 For Maven users, all project binaries are posted to BinTray with a version of `YOUR_VERSION_HERE`.
 ```
