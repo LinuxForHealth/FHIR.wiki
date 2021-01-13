@@ -61,7 +61,7 @@ Monitor the actions for success (usually over an hour).
   - NOTE 1: the bintray files tab is SLOW; open all three in different tabs and then give them a minute to load
   - NOTE 2: I usually add these files to the `featured downloads` section in bintray while I'm at it
 
-When you upload the `fhir-server-distribution.zip` that is archived on the tag release is double zipped, when you upload to the release you MUST first unzip so there is a single zip.  This is a workaround for https://github.com/actions/upload-artifact/issues/3 and https://github.com/actions/upload-artifact/issues/14
+The `fhir-server-distribution.zip` that is archived on the github release action is double zipped, so when you upload the release you MUST first unzip so there is a single zip.  This is a workaround for https://github.com/actions/upload-artifact/issues/3 and https://github.com/actions/upload-artifact/issues/14
 
 ## Communication
 - Announce on Zulip at https://chat.fhir.org/#narrow/stream/212434-ibm/topic/releases
