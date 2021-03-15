@@ -3,6 +3,8 @@ The IBM FHIR Server's packages are posted to [BinTray](https://bintray.com/beta/
 
 The packages are automatically uploaded to BinTray using a token stored as a [Repository Secret](https://github.com/IBM/FHIR/settings/secrets). 
 
+Please note as of 2021-MAY-01, JCenter is [shutting down BinTray](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/). The libraries, as of that date, are no longer available on BinTray.  Please download the [release-repo-4.3.3.zip](https://github.com/IBM/FHIR/releases/download/4.3.3/release-repository-4.3.3.zip) to cache your repository locally. 
+
 ***
 
 # **Checklist**
@@ -34,6 +36,7 @@ Monitor the actions for success (usually over an hour).
 ## BinTray
 - Ensure that all artifacts (jars, sources jars, test jars, poms, and zips) were uploaded with success
 - Publish them
+- Please note as of 2021-MAY-01, JCenter is [shutting down BinTray](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/). The libraries, as of that date, are no longer available on BinTray.  Please download the [release-repo-4.3.3.zip](https://github.com/IBM/FHIR/releases/download/4.3.3/release-repository-4.3.3.zip) to cache your repository locally. 
 
 ## DockerHub
 - Ensure the latest images are now listed:
