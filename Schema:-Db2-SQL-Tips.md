@@ -5,7 +5,7 @@ This document has some handy SQL and HANDY SCRIPTS for IBM FHIR Server on DB2
 ``` sql
 SET FHIR_ADMIN.SV_TENANT_ID = <tenantIdInt>
 ```
-Where <tenantIdInt> comes from `FHIR_ADMIN.TENANTS`.
+Where `<tenantIdInt>` comes from `FHIR_ADMIN.TENANTS`.
 
 Note: for non-admin users, you won't have access to the FHIR_ADMIN variable, so you need to use the `FHIR_ADMIN.set_tenant` stored procedure instead.  The following snippet uses the Tenant Name and its Key from the fhir-server-config to set the variable:
 ``` sql
