@@ -1,8 +1,13 @@
 This document has some handy SQL and HANDY SCRIPTS for IBM FHIR Server on DB2
 
 ## Set the Tenant for any debug query 
-Uses the Tenant Id and the Key to get the Variable and set it 
 
+``` sql
+SET FHIR_ADMIN.SV_TENANT_ID = <tenantIdInt>
+```
+Where <tenantIdInt> comes from `FHIR_ADMIN.TENANTS`.
+
+Note: for non-admin users, you won't have access to the FHIR_ADMIN variable, so you need to use the `FHIR_ADMIN.set_tenant` stored procedure instead.  The following snippet uses the Tenant Name and its Key from the fhir-server-config to set the variable:
 ``` sql
 CALL FHIR_ADMIN.set_tenant('performance8', 'REPLACEWITHREAL=');
 VALUES fhir_admin.sv_tenant_id;
