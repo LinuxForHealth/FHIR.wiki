@@ -107,6 +107,23 @@ This release focuses on fixing bugs and implementing ...
 ### Security
 -
 
+<a id="460-migration-considerations"/>
+
+## Migration Considerations
+To migrate from a prior version of the IBM FHIR Server to version YOUR_VERSION_HERE:
+1. Analyze configuration changes and prepare for the upgrade
+   * SUMMARY OF FHIR-SERVER-CONFIG CHANGES FOR THE RELEASE
+   * SUMMARY OF LIBERTY SERVER.XML CHANGES FOR THE RELEASE
+2. Stop the server (or otherwise prevent write requests).
+3. Perform a database back up.
+4. Run the [fhir-persistence-schema-YOUR_VERSIOIN_HERE-cli.jar --update-schema](https://github.com/IBM/FHIR/tree/main/fhir-persistence-schema#deploy-new-schema) command.  If using a non-admin user (recommended), also perform the [--grant-to](https://github.com/IBM/FHIR/tree/master/fhir-persistence-schema#grant-privileges-to-data-access-user-db2-only) action.  Note: it is no longer necessary to separately invoke `--refresh-tenants`.
+6. Deploy the new server.
+7. IF NEEDED Perform [re-indexing](https://ibm.github.io/FHIR/guides/FHIRSearchConfiguration#2-re-index).
+   * SUMMARY OF REINDEX NEEDS FOR THE RELEASE
+
+Special considerations for upgrading to YOUR_VERSION_HERE:
+* SUMMARY OF SPECIAL CONSIDERATIONS FOR THIS RELEASE
+
 ## Using the Release
 Run or extend the Docker image from https://hub.docker.com/r/ibmcom/ibm-fhir-server or download [fhir-server-distribution.zip](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-server-distribution.zip) and install as described at https://ibm.github.io/FHIR/guides/FHIRServerUsersGuide.
 
