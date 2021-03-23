@@ -107,7 +107,7 @@ This release focuses on fixing bugs and implementing ...
 ### Security
 -
 
-<a id="460-migration-considerations"/>
+<a id="YOUR_VERSION_HERE-migration-considerations"/>
 
 ## Migration Considerations
 To migrate from a prior version of the IBM FHIR Server to version YOUR_VERSION_HERE:
