@@ -63,6 +63,7 @@ Monitor the actions for success (usually over an hour).
   - `fhir-persistence-schema-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-persistence-schema
   - `fhir-swagger-generator-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-swagger-generator
   - `fhir-bucket-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-bucket
+  - `fhir-path-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-path
   - `fhir-validation-distribution.zip` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-validation
   - NOTE 1: the bintray files tab is SLOW; open all three in different tabs and then give them a minute to load
   - NOTE 2: I usually add these files to the `featured downloads` section in bintray while I'm at it
