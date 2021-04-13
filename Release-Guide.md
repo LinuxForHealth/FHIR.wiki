@@ -1,16 +1,15 @@
-# Bintray
-The IBM FHIR Server's packages are posted to [BinTray](https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases?tab=packages).  Each package is manually registered as a package.  That means you need to manually add a package via the UI for any new modules that were added to the project.
+# Maven Artifacts
+Starting with version 4.7.0, the IBM FHIR Server modules are published at [Maven Central](https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases?tab=packages).
 
-The packages are automatically uploaded to BinTray using a token stored as a [Repository Secret](https://github.com/IBM/FHIR/settings/secrets). 
+Previous versions were published to [Bintray](https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases?tab=packages) and subsequently copied to the corresponding version under https://github.com/IBM/FHIR/releases once we learned that Bintray is being [sunset](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter).
 
-Please note as of 2021-MAY-01, JCenter is [shutting down BinTray](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/). The libraries, as of that date, are no longer available on BinTray.  Please download the [release-repo-4.3.3.zip](https://github.com/IBM/FHIR/releases/download/4.3.3/release-repository-4.3.3.zip) to cache your repository locally. 
+For uninterrupted access to package versions prior to 4.7.0, please download the corresponding release-repo zip from the corresponding release and cache your repository locally. 
 
 ***
 
 # **Checklist**
-## BinTray
-- Are all the new projects registered as packages?
-  - Check for any pull requests or issues with the label ["new-module"](https://github.com/IBM/FHIR/issues?q=label%3Anew-module)
+## New modules
+- Check for any pull requests or issues with the label ["new-module"](https://github.com/IBM/FHIR/issues?q=label%3Anew-module)
   - Think about whether there might be a new module that was not labeled (and encourage the author to use the label)
 
 ## Build
@@ -21,7 +20,7 @@ If you have added a new Implementation Guide (`fhir-ig-*`), ensure the following
 - update `fhir-validation/src/main/assembly/README.txt` to indicate the version of the new implementation guide
 - update `docs/src/pages/guides/FHIRValidationGuide.md` to advertise our pre-packaged support for this new IG 
 
-When ready, check out the *master* branch and run the following:
+When ready, check out the *main* branch and run the following:
 ```sh
 git tag [major].[minor].[patch]
 git push --tags
@@ -33,10 +32,9 @@ This will kickoff the following workflows in github actions:
 
 Monitor the actions for success (usually over an hour).
 
-## BinTray
+## Sonatype OSSRH
 - Ensure that all artifacts (jars, sources jars, test jars, poms, and zips) were uploaded with success
 - Publish them
-- Please note as of 2021-MAY-01, JCenter is [shutting down BinTray](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter/). The libraries, as of that date, are no longer available on BinTray.  Please download the [release-repo-4.3.3.zip](https://github.com/IBM/FHIR/releases/download/4.3.3/release-repository-4.3.3.zip) to cache your repository locally. 
 
 ## DockerHub
 - Ensure the latest images are now listed:
@@ -58,15 +56,13 @@ Monitor the actions for success (usually over an hour).
 - Review and summarize the Release description at https://github.com/IBM/FHIR/releases
   - Especially check the version tag (e.g. `YOUR_VERSION_HERE` in the template below) on all the downloads in the "Using the release" section
   - Be sure to note any issues or PRs that have a corresponding ["schema-change" label](https://github.com/IBM/FHIR/issues?q=label%3Aschema-change)
-- Download the artifacts from bintray and upload them to the GitHub Release
+- Download the artifacts from OSSRH / Maven Central and upload them to the GitHub Release
   - `fhir-server-distribution.zip` from the CI build artifacts
-  - `fhir-persistence-schema-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-persistence-schema
-  - `fhir-swagger-generator-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-swagger-generator
-  - `fhir-bucket-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-bucket
-  - `fhir-path-*-cli.jar` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-path
-  - `fhir-validation-distribution.zip` from https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases/fhir-validation
-  - NOTE 1: the bintray files tab is SLOW; open all three in different tabs and then give them a minute to load
-  - NOTE 2: I usually add these files to the `featured downloads` section in bintray while I'm at it
+  - `fhir-persistence-schema-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-persistence-schema
+  - `fhir-swagger-generator-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-swagger-generator
+  - `fhir-bucket-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-bucket
+  - `fhir-path-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-path
+  - `fhir-validation-distribution.zip` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-validation
 
 The `fhir-server-distribution.zip` that is archived on the github release action is double zipped, so when you upload the release you MUST first unzip so there is a single zip.  This is a workaround for https://github.com/actions/upload-artifact/issues/3 and https://github.com/actions/upload-artifact/issues/14
 
@@ -139,5 +135,5 @@ Usage is documented in the corresponding README files:
 * https://github.com/IBM/FHIR/tree/master/fhir-bucket
 
 
-For Maven users, all project binaries are posted to BinTray with a version of `YOUR_VERSION_HERE`.
+For Maven users, all project binaries are posted to Maven Central with a version of `YOUR_VERSION_HERE`.
 ```
