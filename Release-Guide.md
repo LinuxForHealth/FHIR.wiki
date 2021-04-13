@@ -11,22 +11,26 @@ For uninterrupted access to package versions prior to 4.7.0, please download the
 ## New modules
 - Check for any pull requests or issues with the label ["new-module"](https://github.com/IBM/FHIR/issues?q=label%3Anew-module)
   - Think about whether there might be a new module that was not labeled (and encourage the author to use the label)
+  - Should this module be deployed? if not, add a maven.deploy.skip property to the module.
 
 ## Build
 - In `build/docker/download-schema-jar.sh`, make sure `SCHEMA_VERSION` is set to the previous release. This will ensure that the migration is tested from the previous schema version.
 
 If you have added a new Implementation Guide (`fhir-ig-*`), ensure the following steps were performed:
-- update `build/release/build.sh` and `fhir-validation/pom.xml` with the latest implementation guide maven profile to support custom validation assembly builds
+- update `fhir-validation/pom.xml` with the latest implementation guide maven profile to support custom validation assembly builds
+- update `build/release/config/release.json` with the custom profile under the fhir-parent entry
 - update `fhir-validation/src/main/assembly/README.txt` to indicate the version of the new implementation guide
 - update `docs/src/pages/guides/FHIRValidationGuide.md` to advertise our pre-packaged support for this new IG 
 
 When ready, check out the *main* branch and run the following:
+
 ```sh
 git tag [major].[minor].[patch]
 git push --tags
 ```
 
-This will kickoff the following workflows in github actions:
+This tag-push kickoffs the following workflows in github actions:
+
 - Build and Release
 - Javadocs Build for Site
 
@@ -34,7 +38,7 @@ Monitor the actions for success (usually over an hour).
 
 ## Sonatype OSSRH
 - Ensure that all artifacts (jars, sources jars, test jars, poms, and zips) were uploaded with success
-- Publish them
+- Release from the sonatype console using the Continuous integration user.
 
 ## DockerHub
 - Ensure the latest images are now listed:
