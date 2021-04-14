@@ -6,3 +6,6 @@ Could obviate the need for having our own InputOutputBuffer class?  https://gith
 
 We wouldn't need to do our own compare impl for our tests:
 https://github.com/IBM/FHIR/pull/2088/files#diff-a672a3278cc153609a36fab54622ae08c4550b6f8a95580f90663af0bb12e7bcR53-R54
+
+## Caffeine 3.x requires Java 11
+https://github.com/ben-manes/caffeine/releases/tag/v3.0.0 
