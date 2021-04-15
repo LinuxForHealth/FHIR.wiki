@@ -9,3 +9,6 @@ https://github.com/IBM/FHIR/pull/2088/files#diff-a672a3278cc153609a36fab54622ae0
 
 ## Caffeine 3.x requires Java 11
 https://github.com/ben-manes/caffeine/releases/tag/v3.0.0 
+
+## Predicate.not
+This one is pretty minor, but sometimes the method predicate reference form seems to be preferred and this would let us use that when we actually need the inverse:  https://stackoverflow.com/a/51439995/161022
