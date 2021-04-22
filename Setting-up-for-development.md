@@ -91,7 +91,9 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 4. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime/servers/fhir-server/config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`. (if the server is running, you will need to stop and re-start it)
 5. From eclipse, copy `fhir-operation-test/target/fhir-operation-test-<VERSION>-tests.jar` to `Liberty Runtime/servers/fhir-server/userlib/`, replacing VERSION with the current version. If the server is running, you will need to stop and re-start it.
 6. Right-click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
-7. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server/liberty-config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 58](https://github.com/IBM/FHIR/blob/8ffbc8ba7cba4c98830a00b253c8349d6a56448c/fhir-server/liberty-config/server.xml#L58).
+7. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server/liberty-config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 58](https://github.com/IBM/FHIR/blob/main/fhir-server/liberty-config/server.xml#L58).
+8. From Eclipse, navigate to your Liberty server > configDropins > disabled, copy the database-derby.xml into the defaults directory. 
+9. Create the derby databases (bootstrapping) by running [https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh](https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh) for instance, `build/derby-bootstrap.sh ~/path/to/wlp/usr/servers/defaultServer` ... the location needs to be under the defaultServer as the derby database are used when running the server in development with multiple tenants.
 
 ### Running the server
 Once configured, you can start and stop the server from the Servers view.
