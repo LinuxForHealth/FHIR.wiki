@@ -128,16 +128,17 @@ Special considerations for upgrading to YOUR_VERSION_HERE:
 ## Using the Release
 Run or extend the Docker image from https://hub.docker.com/r/ibmcom/ibm-fhir-server or download [fhir-server-distribution.zip](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-server-distribution.zip) and install as described at https://ibm.github.io/FHIR/guides/FHIRServerUsersGuide.
 
-Executable jar files for the fhir-persistence-schema, fhir-swagger-generator, and fhir-bucket projects are also available:
+Executable jar files for the fhir-persistence-schema, fhir-swagger-generator, fhir-bucket, and fhir-path projects are also available:
 * [fhir-persistence-schema-YOUR_VERSION_HERE-cli.jar](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-persistence-schema-YOUR_VERSION_HERE-cli.jar)
 * [fhir-swagger-generator-YOUR_VERSION_HERE-cli.jar](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-swagger-generator-YOUR_VERSION_HERE-cli.jar)
 * [fhir-bucket-YOUR_VERSION_HERE-cli.jar](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-bucket-YOUR_VERSION_HERE-cli.jar)
+* [fhir-path-YOUR_VERSION_HERE-cli.jar](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-path-YOUR_VERSION_HERE-cli.jar)
 
 Usage is documented in the corresponding README files:
 * https://github.com/IBM/FHIR/tree/master/fhir-persistence-schema
 * https://github.com/IBM/FHIR/tree/master/fhir-swagger-generator
 * https://github.com/IBM/FHIR/tree/master/fhir-bucket
-
+* https://github.com/IBM/FHIR/tree/master/fhir-path
 
 For Maven users, all project binaries are posted to Maven Central with a version of `YOUR_VERSION_HERE`.
 ```
