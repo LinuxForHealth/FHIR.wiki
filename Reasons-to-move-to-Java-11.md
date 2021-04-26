@@ -15,3 +15,12 @@ https://db.apache.org/derby/derby_downloads.html#For+Java+9+and+Higher
 
 ## Predicate.not
 This one is pretty minor, but sometimes the method predicate reference form seems to be preferred and this would let us use that when we actually need the inverse:  https://stackoverflow.com/a/51439995/161022
+
+## TransformerFactory.newDefaultInstance()
+Java 9 supports newDefaultInstance to create a TransformerFactory using the JVM default implementation. This is preferred to using the class name directly. See: https://github.com/IBM/FHIR/issues/1226
+
+## XMLInputFactory.newDefaultFactory() / XMLOutputFactory.newDefaultFactory()
+Java 9 supports newDefaultFactory to create an XMLInputFactory (or XMLOutputFactory) using the JVM default implementation. This is preferred to using the class name(s) directly.
+
+## Caffeine 3.x codebase
+Java 9 is required when using Caffeine 3.x and above. We are currently using a back level 2.x version.
