@@ -59,7 +59,8 @@ Monitor the actions for success (usually over an hour).
 ## Release
 - Review and summarize the Release description at https://github.com/IBM/FHIR/releases
   - Especially check the version tag (e.g. `YOUR_VERSION_HERE` in the template below) on all the downloads in the "Using the release" section
-  - Be sure to note any issues or PRs that have a corresponding ["schema-change" label](https://github.com/IBM/FHIR/issues?q=label%3Aschema-change)
+  - Note any issues or PRs that have a the ["schema-change" label](https://github.com/IBM/FHIR/issues?q=label%3Aschema-change)
+  - Note any issues or PRs that have a the ["deprecation" label](https://github.com/IBM/FHIR/issues?q=label%3Adeprecation)
 - Download the artifacts from OSSRH / Maven Central and upload them to the GitHub Release
   - `fhir-server-distribution.zip` from the CI build artifacts
   - `fhir-persistence-schema-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-persistence-schema
