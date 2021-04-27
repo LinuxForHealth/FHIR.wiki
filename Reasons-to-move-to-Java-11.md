@@ -22,5 +22,7 @@ Java 9 supports newDefaultInstance to create a TransformerFactory using the JVM 
 ## XMLInputFactory.newDefaultFactory() / XMLOutputFactory.newDefaultFactory()
 Java 9 supports newDefaultFactory to create an XMLInputFactory (or XMLOutputFactory) using the JVM default implementation. This is preferred to using the class name(s) directly.
 
+See also https://github.com/IBM/FHIR/issues/2266
+
 ## Caffeine 3.x codebase
 Java 9 is required when using Caffeine 3.x and above. We are currently using a back level 2.x version.
