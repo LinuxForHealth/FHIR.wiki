@@ -127,6 +127,9 @@ To migrate from a prior version of the IBM FHIR Server to version YOUR_VERSION_H
 Special considerations for upgrading to YOUR_VERSION_HERE:
 * SUMMARY OF SPECIAL CONSIDERATIONS FOR THIS RELEASE
 
+If upgrading from a version prior to PRIOR_VERSION_HERE, be sure to review the applicable migration considerations:
+* [PRIOR_VERSION_HERE migration considerations](https://github.com/IBM/FHIR/releases#PRIOR_VERSION_HERE-migration-considerations)
+
 ## Using the Release
 Run or extend the Docker image from https://hub.docker.com/r/ibmcom/ibm-fhir-server or download [fhir-server-distribution.zip](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-server-distribution.zip) and install as described at https://ibm.github.io/FHIR/guides/FHIRServerUsersGuide.
 
