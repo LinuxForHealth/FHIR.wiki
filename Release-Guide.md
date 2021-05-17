@@ -63,14 +63,12 @@ Monitor the actions for success (usually over an hour).
   - Note any issues or PRs with the ["configuration" label](https://github.com/IBM/FHIR/issues?q=label%3Aconfiguration) for the Migration Considerations
   - Note any issues or PRs with the ["schema-change" label](https://github.com/IBM/FHIR/issues?q=label%3Aschema-change) for the Migration Considerations
 - Download the artifacts from OSSRH / Maven Central and upload them to the GitHub Release
-  - `fhir-server-distribution.zip` from both https://repo1.maven.org/maven2/com/ibm/fhir/fhir-install and the GitHub [Build and Release](https://github.com/IBM/FHIR/actions/workflows/release.yml) workflow's Artifacts
+  - `fhir-install-*.zip` from both https://repo1.maven.org/maven2/com/ibm/fhir/fhir-install and the GitHub [Build and Release](https://github.com/IBM/FHIR/actions/workflows/release.yml) workflow's Artifacts (Previously, fhir-server-distribution.zip)
   - `fhir-persistence-schema-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-persistence-schema
   - `fhir-swagger-generator-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-swagger-generator
   - `fhir-bucket-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-bucket
   - `fhir-path-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-path
   - `fhir-validation-distribution.zip` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-validation
-
-The `fhir-server-distribution.zip` that is archived on the github release action is double zipped, so when you upload the release you MUST first unzip so there is a single zip.  This is a workaround for https://github.com/actions/upload-artifact/issues/3 and https://github.com/actions/upload-artifact/issues/14
 
 ## Communication
 - Announce on Zulip at https://chat.fhir.org/#narrow/stream/212434-ibm/topic/releases
@@ -131,7 +129,7 @@ If upgrading from a version prior to PRIOR_VERSION_HERE, be sure to review the a
 * [PRIOR_VERSION_HERE migration considerations](https://github.com/IBM/FHIR/releases#PRIOR_VERSION_HERE-migration-considerations)
 
 ## Using the Release
-Run or extend the Docker image from https://hub.docker.com/r/ibmcom/ibm-fhir-server or download [fhir-server-distribution.zip](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-server-distribution.zip) and install as described at https://ibm.github.io/FHIR/guides/FHIRServerUsersGuide.
+Run or extend the Docker image from https://hub.docker.com/r/ibmcom/ibm-fhir-server or download [fhir-install-VERSION.zip](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-install-VERSION.zip) and install as described at https://ibm.github.io/FHIR/guides/FHIRServerUsersGuide.
 
 Executable jar files for the fhir-persistence-schema, fhir-swagger-generator, fhir-bucket, and fhir-path projects are also available:
 * [fhir-persistence-schema-YOUR_VERSION_HERE-cli.jar](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-persistence-schema-YOUR_VERSION_HERE-cli.jar)
