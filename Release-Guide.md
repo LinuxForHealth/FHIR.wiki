@@ -63,7 +63,7 @@ Monitor the actions for success (usually over an hour).
   - Note any issues or PRs with the ["configuration" label](https://github.com/IBM/FHIR/issues?q=label%3Aconfiguration) for the Migration Considerations
   - Note any issues or PRs with the ["schema-change" label](https://github.com/IBM/FHIR/issues?q=label%3Aschema-change) for the Migration Considerations
 - Download the artifacts from OSSRH / Maven Central and upload them to the GitHub Release
-  - `fhir-server-distribution.zip` from the CI build artifacts
+  - `fhir-server-distribution.zip` from either https://repo1.maven.org/maven2/com/ibm/fhir/fhir-install or the GitHub Actions "Build and Release" workflow's artifacts
   - `fhir-persistence-schema-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-persistence-schema
   - `fhir-swagger-generator-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-swagger-generator
   - `fhir-bucket-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-bucket
