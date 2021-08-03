@@ -47,8 +47,6 @@ We could use a long list here to describe the various goals of effective code re
 
 1. Indentation: 4 spaces, not tabs. For this we have a checkstyle rule which will fail the build if you're using tabs. We also prefer spaces over tabs in JSON and XML, but its not strictly enforced.
 
-1. Eclipse code style template: 
-
 1. All members should be placed before the first method.
 
 1. All constructors should be placed before methods.
