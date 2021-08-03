@@ -33,7 +33,7 @@ We could use a long list here to describe the various goals of effective code re
 
 1. Write tests. Pull Requests should include necessary updates to unit tests (src/test/java of the corresponding project) and integration tests (in the fhir-server-test project).
 
-1. Use comments. - preferably, javadoc usable.
+1. Use comments. Preferably javadoc.
 
 Comment all types and methods.
 
@@ -43,7 +43,7 @@ It is acceptable to use one comment for a group of related members if their purp
 
 1. Separation of concerns. Apply OO principles of information hiding, loose coupling and high cohesion.
 
-1. Keep the documentation up-to-date. Project documentation exists under the fhir-docs repo and we have a CHANGELOG for tracking user-visible changes, a Conformance page for documenting conformance to the specification, and a User Guide for FHIR Server administrators.
+1. Keep the documentation up-to-date. Project documentation exists under the docs directory. We have a Conformance page for documenting conformance to the specification, a User Guide for FHIR Server administrators, and a number of other guides / module READMEs.
 
 1. Indentation: 4 spaces, not tabs. For this we have a checkstyle rule which will fail the build if you're using tabs. We also prefer spaces over tabs in JSON and XML, but its not strictly enforced.
 
