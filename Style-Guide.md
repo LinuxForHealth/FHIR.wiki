@@ -35,11 +35,11 @@ We could use a long list here to describe the various goals of effective code re
 
 1. Use comments. Preferably javadoc.
 
-Comment all types and methods.
+   Comment all types and methods.
 
-Each member should be preceded by a one line comment.
+   Each member should be preceded by a one line comment.
 
-It is acceptable to use one comment for a group of related members if their purpose is obvious from their names.
+   It is acceptable to use one comment for a group of related members if their purpose is obvious from their names.
 
 1. Separation of concerns. Apply OO principles of information hiding, loose coupling and high cohesion.
 
@@ -72,23 +72,23 @@ It is acceptable to use one comment for a group of related members if their purp
 1. Always use blocks
 
 
-```
-// DO:
-if (test) {
-    x++;
-    doSomething();
-} else {
-    doSomethingElse();
-}
+   ```
+   // DO:
+   if (test) {
+       x++;
+       doSomething();
+   } else {
+       doSomethingElse();
+   }
 
-// DON'T:
-if (test) x++;
-    doSomething();
-```
+   // DON'T:
+   if (test) x++;
+       doSomething();
+   ```
 
 1. Use try-with-resource instead of finally.
 
-Implement Autocloseable when creating your own resources.
+   Implement Autocloseable when creating your own resources.
 
 1. Never rely on the finalizer to free resources - it is not guaranteed that the finalizer runs
 
@@ -98,21 +98,21 @@ Implement Autocloseable when creating your own resources.
 
 1. Keep log entries to single-lines where possible
 
-This benefits downstream log processing tools.
+   This benefits downstream log processing tools.
 
 1. Use consistent try-catch formatting
 
-```
-try {
-    doSomething();
-} catch (SpecificException x) {
-    cleanUpTheMess();
-} catch (MoreGeneralException x) {
-    cleanUpSomeMore();
-} finally {
-    logger.exiting("foo");
-}
-```
+   ```
+   try {
+       doSomething();
+   } catch (SpecificException x) {
+       cleanUpTheMess();
+   } catch (MoreGeneralException x) {
+       cleanUpSomeMore();
+   } finally {
+       logger.exiting("foo");
+   }
+   ```
 
 1. Only catch an exception if you can do something about it...or need to
 
@@ -120,33 +120,32 @@ try {
 
 1. Always use nanoTime for measuring elapsed times, never currentTimeMillis which is subject to wall clock changes.
 
-Avoid other logging frameworks if possible. java.util.logging works well, and is supported by Liberty Profile.
+   Avoid other logging frameworks if possible. java.util.logging works well, and is supported by Liberty Profile.
 
 1. Quote strings when printing log messages - for easier detection of whitespace issues:
 
-```
-"Parsing of environment variable '" + KUB_EVENTSTREAMS_BINDING + "' has failed." // do this
+   ```
+   "Parsing of environment variable '" + KUB_EVENTSTREAMS_BINDING + "' has failed." // do this
 
-"Parsing of environment variable " + KUB_EVENTSTREAMS_BINDING + " has failed.`   // not this
-```
+   "Parsing of environment variable " + KUB_EVENTSTREAMS_BINDING + " has failed.`   // not this
+   ```
 
-Ideally, this should be made into a utility function.
+   Ideally, this should be made into a utility function.
 
 1. Don't add @author to class
-```
-/**
- * @author myname
- */
-public class MyClass { 
-
-```
+   ```
+   /**
+    * @author myname
+    */
+    public class MyClass { 
+   ```
 
 1. Don't add @override comments
-```
-    /* (non-Javadoc)
-     * @see com.ibm.fhir.database.utils.api.IDatabaseTarget#runStatement(java.lang.String)
-     */
-```
+   ```
+       /* (non-Javadoc)
+        * @see com.ibm.fhir.database.utils.api.IDatabaseTarget#runStatement(java.lang.String)
+        */
+   ```
 
 1. Write tests. Pull Requests should include necessary updates to unit tests (src/test/java of the corresponding project) and integration tests (in the fhir-server-test project)
 
