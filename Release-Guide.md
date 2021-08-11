@@ -72,7 +72,7 @@ Monitor the actions for success (usually over an hour).
   - `fhir-swagger-generator-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-swagger-generator
   - `fhir-bucket-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-bucket
   - `fhir-path-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-path
-  - `fhir-validation-distribution.zip` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-validation
+  - `fhir-validation-*.zip` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-validation
 
 ## Communication
 - Announce on Zulip at https://chat.fhir.org/#narrow/stream/212434-ibm/topic/releases
