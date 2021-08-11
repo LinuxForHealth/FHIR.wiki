@@ -37,8 +37,10 @@ This tag-push kickoffs the following workflows in github actions:
 Monitor the actions for success (usually over an hour).
 
 ## Sonatype OSSRH
-- Ensure that all artifacts (jars, sources jars, test jars, poms, and zips) were uploaded with success
-- Release from the sonatype console using the Continuous integration user.
+- Navigate to https://oss.sonatype.org/#stagingRepositories
+- Login as the Continuous integration user
+- Ensure that all artifacts (jars, sources jars, test jars, poms, and zips) were uploaded to the staging repository with success
+- Select the Staging repository and click `Release`
 
 ## DockerHub
 - Ensure the latest images are now listed:
