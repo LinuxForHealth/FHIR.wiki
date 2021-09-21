@@ -26,3 +26,8 @@ See also https://github.com/IBM/FHIR/issues/2266
 
 ## Caffeine 3.x codebase
 Java 9 is required when using Caffeine 3.x and above. We are currently using a back level 2.x version.
+
+## Set.of
+
+Java 9 introduces a nice way to statically initialize sets: `Set.of("Apple", "Ball", "Cat", "Dog");`
+More info at https://stackoverflow.com/questions/2041778/how-to-initialize-hashset-values-by-construction/37406054#37406054
