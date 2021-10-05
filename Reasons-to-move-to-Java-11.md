@@ -31,3 +31,11 @@ Java 9 is required when using Caffeine 3.x and above. We are currently using a b
 
 Java 9 introduces a nice way to statically initialize sets: `Set.of("Apple", "Ball", "Cat", "Dog");`
 More info at https://stackoverflow.com/questions/2041778/how-to-initialize-hashset-values-by-construction/37406054#37406054
+
+## toUnmodifiableList collector
+Starting with Java 10, we can use the toUnmodifiableList method from Java's Collectors class:
+```
+List<String> givenList = Arrays.asList("a", "b", "c");
+List<String> result = givenList.stream()
+  .collect(toUnmodifiableList());
+```
