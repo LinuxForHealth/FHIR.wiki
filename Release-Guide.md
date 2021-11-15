@@ -93,12 +93,11 @@ This version of the IBM FHIR Server supports HL7 FHIR Specification version [v4.
 
 This release focuses on fixing bugs and implementing ...
 
-
 ### Added
 - 
 
 ### Changed
--
+- Schema version is now V0021
 
 ### Deprecated
 -
