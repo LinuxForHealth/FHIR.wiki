@@ -97,7 +97,7 @@ This release focuses on fixing bugs and implementing ...
 - 
 
 ### Changed
-- Schema version is now V0021
+- Schema version is now REPLACE_ME
 
 ### Deprecated
 -
