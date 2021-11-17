@@ -121,7 +121,7 @@ To migrate from a prior version of the IBM FHIR Server to version YOUR_VERSION_H
    * SUMMARY OF LIBERTY SERVER.XML CHANGES FOR THE RELEASE
 2. Stop the server (or otherwise prevent write requests).
 3. Perform a database back up.
-4. Run the [fhir-persistence-schema-YOUR_VERSION_HERE-cli.jar --update-schema](https://github.com/IBM/FHIR/tree/main/fhir-persistence-schema#deploy-new-schema) command.  If using a non-admin user (recommended), also perform the [--grant-to](https://github.com/IBM/FHIR/tree/master/fhir-persistence-schema#grant-privileges-to-data-access-user-db2-only) action.
+4. Run the [fhir-persistence-schema-YOUR_VERSION_HERE-cli.jar --update-schema](https://github.com/IBM/FHIR/tree/main/fhir-persistence-schema#deploy-new-schema-or-update-an-existing-schema) command.  If using a non-admin user (recommended), also perform the [--grant-to](https://github.com/IBM/FHIR/tree/master/fhir-persistence-schema#grant-privileges-to-data-access-user) action.
 6. Deploy the new server.
 7. IF NEEDED Perform [re-indexing](https://ibm.github.io/FHIR/guides/FHIRSearchConfiguration#2-re-index).
    * SUMMARY OF REINDEX NEEDS FOR THE RELEASE
