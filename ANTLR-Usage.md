@@ -23,4 +23,4 @@ sed -i.bak $'s/\t/    /g' fhir-path/FHIRPath*.java && mv
 fhir-path/FHIRPath*.java fhir-path/src/main/java/com/ibm/fhir/path/
 ```
 
-4. Add our copyright / license header (required to pass checkstyle rules) and save the files with "organize imports" and "strip trailing whitespace" save actions to reduce whitespace noise in the PR
+4. Add our copyright / license header (required to pass checkstyle rules) and save the files with "organize imports" and "strip trailing whitespace" save actions to reduce noise in the PR
