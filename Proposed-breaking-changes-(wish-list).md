@@ -11,3 +11,79 @@ We introduced new flavors of create and update (createWithMeta and updateWithMet
 
 ### Drop support for CADF
 Go all-in on FHIR AuditEvent
+
+### Reorganize project modules
+for example:
+```
+build
+bulk
+  fhir-bulkdata-webapp
+conformance
+  fhir-ig-carin-bb
+  fhir-ig-davinci-hrex
+  fhir-ig-davinci-pdex
+  fhir-ig-davinci-pdex-formulary
+  fhir-ig-davinci-pdex-plan-net
+  fhir-ig-mcode
+  fhir-ig-spl
+  fhir-ig-us-core
+  fhir-ig-vhdir
+  fhir-profile
+  fhir-registry
+  fhir-validation
+core
+  fhir-cache
+  fhir-core
+  fhir-config
+  fhir-model
+  fhir-path
+  fhir-provider
+cql
+  fhir-cql
+  fhir-cql-server
+  operation
+    fhir-operation-apply
+    fhir-operation-cpg
+    fhir-operation-cqf
+  fhir-cql-rest
+  fhir-quality-measure
+demo
+docs
+fhir-audit
+fhir-client
+fhir-examples
+fhir-install
+fhir-openapi
+fhir-smart
+persistence
+  fhir-database-utils
+  fhir-persistence
+  fhir-persistence-cassandra
+  fhir-persistence-cos
+  fhir-persistence-jdbc
+  fhir-persistence-schema
+  fhir-persistence-scout
+server
+  fhir-search
+  fhir-server
+  fhir-server-spi
+tooling
+  fhir-bucket
+  fhir-examples-generator
+  fhir-swagger-generator
+  fhir-tools
+operation
+  fhir-operation-bulkdata
+  fhir-operation-convert
+  fhir-operation-document
+  fhir-operation-erase
+  fhir-operation-everything
+  fhir-operation-healthcheck
+  fhir-operation-member-match
+  fhir-operation-member-match-demo
+  fhir-operation-reindex
+  fhir-operation-test
+  fhir-operation-validate
+performance
+  fhir-benchmark
+```
