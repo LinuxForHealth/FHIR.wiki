@@ -6,6 +6,11 @@ Drop support for Java 8 as a compile/runtime target. (was: Switch to the latest 
 ### FHIRPersistence
 We introduced new flavors of create and update (createWithMeta and updateWithMeta). We should remove the old ones.
 
+### Drop support for Export to Parquet
+We already ship with it disabled.
+See https://github.com/IBM/FHIR/issues/3070 for one reason we might want to remove it entirely.
+Having folks transform from NDJSON to Parquet seems like a suitable replacement.
+We could even write a spark job that does that for them if we really want.
 
 ## Crazy Ideas
 
