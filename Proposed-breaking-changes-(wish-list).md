@@ -6,7 +6,6 @@ Drop support for Java 8 as a compile/runtime target. (was: Switch to the latest 
 ### FHIRPersistence
 We introduced new flavors of create and update (createWithMeta and updateWithMeta). We should remove the old ones.
 
-----
 
 ## Crazy Ideas
 
