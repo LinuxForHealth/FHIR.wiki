@@ -5,6 +5,7 @@
   * [Docker](#docker) _Optional_
   * [Eclipse](#eclipse) _Optional_
 * [Build the code](#build-the-code)
+* [Running with the Liberty Maven Plugin](#running-with-the-liberty-maven-plugin)
 * [Importing to Eclipse](#importing-to-eclipse)
 * [Running from Eclipse](#running-from-eclipse)
 * [Installing the server](#installing-the-server)
@@ -20,11 +21,11 @@ The IBM FHIR Server is a multi-module Maven project. Any recent version of Maven
 ### Git Tools
 To download this repository or a fork, you should have Git Tools installed.  Download and install from [git-scm](https://git-scm.com/downloads).
 
-## Docker
+### Docker
 Optional: If you intend to use IBM FHIR Server in a docker container or build the docker image.  It's recommended you install [Docker Desktop](https://www.docker.com/products/docker-desktop).
 
-## Eclipse
-Optional: If you want or do use Eclipse. 
+### Eclipse
+Optional: Other IDEs / code editors may work for you, but most of the maintainers use Eclipse.
 
 **Note**: do not attempt to mix the Liberty Developer Tools with Spring Boot tools - they appear to conflict.
 
@@ -54,16 +55,44 @@ Once cloned locally, execute the following from the root of the repository:
 
 1. `mvn clean install -f fhir-examples`
 
-The *fhir-examples* project contains every FHIR R4 spec examples, some FHIR Profile examples along with additional examples that we generate for our tests. Since it rarely changes, we kept it out of the main build for now.
+The *fhir-examples* project contains:
+* examples from the HL7 FHIR specification
+* `minimal`, `complete-absent`, and `complete-mock` examples generated from fhir-examples-generator
+
+Since it rarely changes, we keep it out of the main build.
 
 2. `mvn clean install -f fhir-parent`
 
-This command invoke the IBM FHIR Server build with all of the tests. If you want to skip the tests, add ` -DskipTests`.
+This command invokes the IBM FHIR Server build with all of the tests. If you want to skip the tests, add ` -DskipTests`.
 
-After the build completes, you can navigate `fhir-install/target` to find the zip installable. 
+After the build completes, `fhir-install/target` will contain the zip installable. 
 
 3. Optionally, once the build completes, you can build a docker image from the installable by running: 
 `docker build fhir-install`.
+
+## Running with the Liberty Maven Plugin
+The [Liberty Maven Plugin](https://github.com/OpenLiberty/ci.maven) provides a quick and easy way to run Liberty-based applications like the IBM FHIR Server from Maven.
+
+To run the server in Liberty's [dev mode](https://openliberty.io/docs/latest/development-mode.html), perform the following steps.
+
+### Bootstrap the database
+For Mac OSX / Linux environments, execute the `build/derby-bootstrap.sh` shell script to generate a derby database at the root of the project:
+```sh
+build/derby-bootstrap.sh
+```
+
+On Windows, you can manually run the fhir-persistence-schema commands from this script or create your own wrapper script.
+
+### Start the server
+To start the server in dev mode, execute the following from the root of the project:
+```sh
+mvn liberty:dev -f fhir-server-webapp
+```
+
+You can confirm that the server is healthy (i.e. running, responding to requests, and able to connect to the database) via curl:
+```
+curl -k -i -u 'fhiruser:change-password' 'https://localhost:9443/fhir-server/api/v4/$healthcheck' 
+```
 
 ## Import to your IDE / editor of choice
 The IBM FHIR Server team is using Eclipse; feel free to use anything you want while honoring the Style Guide and Code Template.
@@ -91,7 +120,7 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 4. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime/servers/fhir-server/config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`. (if the server is running, you will need to stop and re-start it)
 5. From eclipse, copy `fhir-operation-test/target/fhir-operation-test-<VERSION>-tests.jar` to `Liberty Runtime/servers/fhir-server/userlib/`, replacing VERSION with the current version. If the server is running, you will need to stop and re-start it.
 6. Right-click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
-7. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server/liberty-config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 67](https://github.com/IBM/FHIR/blob/main/fhir-server/liberty-config/server.xml#L67).
+7. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server-webapp/src/main/liberty/config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 67](https://github.com/IBM/FHIR/blob/main/fhir-server-webapp/src/main/liberty/config/server.xml#L67).
 8. From Eclipse, navigate to your Liberty server > configDropins > disabled, copy the database-derby.xml into the defaults directory. 
 9. Create the derby databases (bootstrapping) by running [https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh](https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh). For example:
     ```
