@@ -89,6 +89,8 @@ To start the server in dev mode, execute the following from the root of the proj
 mvn liberty:dev -f fhir-server-webapp
 ```
 
+Note: currently, there are some benign ArrayIndexOutOfBoundsExceptions while starting from the liberty maven plugin...this will be investigated under https://github.com/IBM/FHIR/issues/3092 but the server should still come up fine. 
+
 You can confirm that the server is healthy (i.e. running, responding to requests, and able to connect to the database) via curl:
 ```
 curl -k -i -u 'fhiruser:change-password' 'https://localhost:9443/fhir-server/api/v4/$healthcheck' 
