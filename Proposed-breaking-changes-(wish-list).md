@@ -12,6 +12,9 @@ See https://github.com/IBM/FHIR/issues/3070 for one reason we might want to remo
 Having folks transform from NDJSON to Parquet seems like a suitable replacement.
 We could even write a spark job that does that for them if we really want.
 
+### Implement https://github.com/IBM/FHIR/issues/2026
+This changes the default external behavior of our whole-system-history endpoint, so it would be good to fold it into a major release bump.
+
 ## Crazy Ideas
 
 ### Drop support for CADF
