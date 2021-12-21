@@ -6,6 +6,8 @@ Drop support for Java 8 as a compile/runtime target. (was: Switch to the latest 
 ### FHIRPersistence
 We introduced new flavors of create and update (createWithMeta and updateWithMeta). We should remove the old ones.
 
+Whole system history also adds new options to the FHIRPersistence changes API. We should remove the old ones.
+
 ### Drop support for Export to Parquet
 We already ship with it disabled and we opened https://github.com/IBM/FHIR/issues/3139 to further mark it deprecated.
 See https://github.com/IBM/FHIR/issues/3070 for one reason we might want to remove it entirely.
