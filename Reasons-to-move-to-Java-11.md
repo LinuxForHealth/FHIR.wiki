@@ -27,9 +27,15 @@ See also https://github.com/IBM/FHIR/issues/2266
 ## Caffeine 3.x codebase
 Java 9 is required when using Caffeine 3.x and above. We are currently using a back level 2.x version.
 
-## Set.of
+## Set.of and Map.of
 
-Java 9 introduces a nice way to statically initialize sets: `Set.of("Apple", "Ball", "Cat", "Dog");`
+Java 9 introduces a nice way to statically initialize maps and sets:
+
+`Map.of("key1","value1", "key2", "value2")` (up to 10 key-value pairs) or
+`Map.ofEntries()`
+More info at baeldung.com/java-initialize-hashmap#2-mapofentries
+
+`Set.of("Apple", "Ball", "Cat", "Dog");`
 More info at https://stackoverflow.com/questions/2041778/how-to-initialize-hashset-values-by-construction/37406054#37406054
 
 ## toUnmodifiableList collector
