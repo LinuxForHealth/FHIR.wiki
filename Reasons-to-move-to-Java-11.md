@@ -32,7 +32,7 @@ Java 9 is required when using Caffeine 3.x and above. We are currently using a b
 Java 9 introduces a nice way to statically initialize maps and sets:
 
 `Map.of("key1","value1", "key2", "value2")` (up to 10 key-value pairs) or
-`Map.ofEntries()`
+`Map.ofEntries(List<Entry>)`
 More info at baeldung.com/java-initialize-hashmap#2-mapofentries
 
 `Set.of("Apple", "Ball", "Cat", "Dog");`
