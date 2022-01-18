@@ -20,6 +20,12 @@ This changes the default external behavior of our whole-system-history endpoint,
 ### Remove profile examples from fhir-examples
 We've moved to packaging these under src/test/resources of the individual IG projects under conformance, so I think we should go all in on that and remove them from fhir-examples.
 
+### Move to JakartaEE 9 specs/dependencies
+Mostly changes javax to jakarta packages...maybe a few unexpected surprises
+
+### Change from CXF to RESTEasy
+See https://github.com/IBM/FHIR/issues/3206
+
 ## Crazy Ideas
 
 ### Drop support for CADF
