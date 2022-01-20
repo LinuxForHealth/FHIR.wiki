@@ -26,6 +26,11 @@ Mostly changes javax to jakarta packages...maybe a few unexpected surprises
 ### Change from CXF to RESTEasy
 See https://github.com/IBM/FHIR/issues/3206
 
+### Drop support for the OAUTH schema
+fhir-persistence-schema currently creates the OAUTH schema by default if you run `--create-schemas` and updates it when you run `--update-schema`
+
+over time, we've removed most of the documentation for using liberty as an oauth provider and instead we point to use of an external OIDC provider like Keycloak.  maybe its time to remove the oauth-related schema features, or at least avoid creating them by default?
+
 ## Crazy Ideas
 
 ### Drop support for CADF
