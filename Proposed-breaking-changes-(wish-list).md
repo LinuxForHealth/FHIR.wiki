@@ -36,6 +36,13 @@ over time, we've removed most of the documentation for using liberty as an oauth
 ### Drop support for CADF
 Go all-in on FHIR AuditEvent
 
+### Drop support for Db2
+The Db2 implementation was originally designed for running a multi-tenant cloud service.
+Supporting multiple tenants per schema adds a lot of complexity.
+We've had https://github.com/IBM/FHIR/issues/840 open for adding a simpler flavor of Db2 support (more in line with our postgresql implementation) for a long while, but I think most users of our 4.x line are just using PostgreSQL anyway.
+
+The potential gains (in terms of simplicity) for dropping db2 support is probably not even as strong an argument as the reduction in *testing* burden.
+
 ### Reorganize project modules
 for example:
 ```
