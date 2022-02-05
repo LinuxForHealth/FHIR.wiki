@@ -31,6 +31,10 @@ fhir-persistence-schema currently creates the OAUTH schema by default if you run
 
 over time, we've removed most of the documentation for using liberty as an oauth provider  (which is the only case where this schema is needed) and instead we point to use of an external OIDC provider like Keycloak.  maybe its time to remove the oauth-related schema features, or at least avoid creating them by default?
 
+### Make skippable updates (update-only-if-modified) behavior the default
+Originally added for https://github.com/IBM/FHIR/issues/2263 the server will skip updates if the resource content hasn't changed and the user opts in via the `X-FHIR-UPDATE-IF-MODIFIED` header.
+There seems to already be broad support for this idea in the community (e.g. https://chat.fhir.org/#narrow/stream/179166-implementers/topic/Handling.20of.20Updates/near/270802907 ) and so I think we could remove the client opt-in and just make this the default behavior for 5.0
+
 ## Crazy Ideas
 
 ### Drop support for CADF
