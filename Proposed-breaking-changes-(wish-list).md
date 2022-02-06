@@ -35,6 +35,11 @@ over time, we've removed most of the documentation for using liberty as an oauth
 Originally added for https://github.com/IBM/FHIR/issues/2263 the server will skip updates if the resource content hasn't changed and the user opts in via the `X-FHIR-UPDATE-IF-MODIFIED` header.
 There seems to already be broad support for this idea in the community (e.g. https://chat.fhir.org/#narrow/stream/179166-implementers/topic/Handling.20of.20Updates/near/270802907 ) and so I think we could remove the client opt-in and just make this the default behavior for 5.0
 
+### Unify the FHIRResourceType and ResourceType code subtypes
+We name the code subtypes by the binding name from the resources which have a required binding to them.
+In the case of FHIRResource and ResourceType, the binding names are different but they actually target the same valueset...leading to this ugly duplication in our generated model.
+Because this one is used pretty widely, I think it makes sense for special logic.  I propose 'ResourceTypeCode' for the name.
+
 ## Crazy Ideas
 
 ### Drop support for CADF
