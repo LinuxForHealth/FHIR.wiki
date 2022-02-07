@@ -1,35 +1,24 @@
 ## Good Ideas
 
-### Java
+### Java [ ]
 Drop support for Java 8 as a compile/runtime target. (was: Switch to the latest OpenJ9 LTS.)
 
-### FHIRPersistence
+### FHIRPersistence [x]
 We introduced new flavors of create and update (createWithMeta and updateWithMeta). We should remove the old ones.
 
 Whole system history also adds new options to the FHIRPersistence changes API. We should remove the old ones.
 
-### Drop support for Export to Parquet
+### Drop support for Export to Parquet [x]
 We already ship with it disabled and we opened https://github.com/IBM/FHIR/issues/3139 to further mark it deprecated.
 See https://github.com/IBM/FHIR/issues/3070 for one reason we might want to remove it entirely.
 Having folks transform from NDJSON to Parquet seems like a suitable replacement.
 We could even write a spark job that does that for them if we really want.
 
-### Implement https://github.com/IBM/FHIR/issues/2026
+### Implement https://github.com/IBM/FHIR/issues/2026 [x]
 This changes the default external behavior of our whole-system-history endpoint, so it would be good to fold it into a major release bump.
 
-### Remove profile examples from fhir-examples
+### Remove profile examples from fhir-examples [ ]
 We've moved to packaging these under src/test/resources of the individual IG projects under conformance, so I think we should go all in on that and remove them from fhir-examples.
-
-### Move to JakartaEE 9 specs/dependencies
-Mostly changes javax to jakarta packages...maybe a few unexpected surprises
-
-### Change from CXF to RESTEasy
-See https://github.com/IBM/FHIR/issues/3206
-
-### Drop support for the OAUTH schema
-fhir-persistence-schema currently creates the OAUTH schema by default if you run `--create-schemas` and updates it when you run `--update-schema`
-
-over time, we've removed most of the documentation for using liberty as an oauth provider  (which is the only case where this schema is needed) and instead we point to use of an external OIDC provider like Keycloak.  maybe its time to remove the oauth-related schema features, or at least avoid creating them by default?
 
 ### Make skippable updates (update-only-if-modified) behavior the default
 Originally added for https://github.com/IBM/FHIR/issues/2263 the server will skip updates if the resource content hasn't changed and the user opts in via the `X-FHIR-UPDATE-IF-MODIFIED` header.
@@ -39,6 +28,20 @@ There seems to already be broad support for this idea in the community (e.g. htt
 We name the code subtypes by the binding name from the resources which have a required binding to them.
 In the case of FHIRResource and ResourceType, the binding names are different but they actually target the same valueset...leading to this ugly duplication in our generated model.
 Because this one is used pretty widely, I think it makes sense for special logic.  I propose 'ResourceTypeCode' for the name.
+https://github.com/IBM/FHIR/issues/3289
+
+## Future stuff
+
+### Drop support for the OAUTH schema
+fhir-persistence-schema currently creates the OAUTH schema by default if you run `--create-schemas` and updates it when you run `--update-schema`
+
+over time, we've removed most of the documentation for using liberty as an oauth provider  (which is the only case where this schema is needed) and instead we point to use of an external OIDC provider like Keycloak.  maybe its time to remove the oauth-related schema features, or at least avoid creating them by default?
+
+### Move to JakartaEE 9 specs/dependencies
+Mostly changes javax to jakarta packages...maybe a few unexpected surprises
+
+### Change from CXF to RESTEasy
+See https://github.com/IBM/FHIR/issues/3206
 
 ## Crazy Ideas
 
