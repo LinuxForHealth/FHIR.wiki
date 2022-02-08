@@ -1,5 +1,5 @@
 * [Prereqs](#prereqs)
-  * [Java 8](#java-8-or-above)
+  * [Java 11](#java-11)
   * [Maven](#maven) 
   * [Git Tools](#git-tools) 
   * [Docker](#docker) _Optional_
@@ -12,8 +12,8 @@
 * [Running the end-to-end tests from Eclipse](#running-the-end-to-end-tests-from-eclipse)
 
 ## Prereqs
-### Java 8 (or above)
-The IBM FHIR Server has been tested with OpenJDK 8, OpenJDK 11, and the IBM SDK, Java Technology Edition, Version 8. To install Java on your system, we recommend downloading and installing Java 11 OpenJ9 from [https://adoptopenjdk.net](https://adoptopenjdk.net/?variant=openjdk11&jvmVariant=openj9).
+### Java 11
+The IBM FHIR Server requires Java 11 and has been tested with OpenJDK 11. To install Java on your system, we recommend downloading and installing OpenJDK 11 from [https://adoptopenjdk.net](https://adoptopenjdk.net/?variant=openjdk11&jvmVariant=openj9).
 
 ### Maven
 The IBM FHIR Server is a multi-module Maven project. Any recent version of Maven should work. Download from the [Maven download site](https://maven.apache.org/download.cgi).
