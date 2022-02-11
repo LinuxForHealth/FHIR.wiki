@@ -140,7 +140,7 @@ With a running server on localhost:9443, navigate to `fhir-server-test/src/test/
 Alternative endpoints and client settings can be configured at `fhir-server-test/src/test/resources/test.properties`.
 
 ## Rancher Desktop
-Instead of using Docker you can use `Rancher Desktop` for locally deploying the IBM FHIR Server image.  This was tested with the 1.0.1 version of Rancher Desktop.
+Instead of using Docker you can use `Rancher Desktop` for locally deploying the IBM FHIR Server image.  This was tested with the 1.0.1 version of Rancher Desktop.  The following information is based on having completed the above information and you have a successful local `maven` build of the IBM FHIR Server. 
 
 ### Using nerdctl run 
 After the installation of Rancher Desktop and supporting utility `nerdctl` you can create the IBM FHIR Server image using `nerdctl`.
