@@ -129,6 +129,7 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
     ```
     This will use the fhir-persistence-schema cli jar to create derby databases under this directory which align with the locations in the 
     database-derby.xml copied in the previous step.
+10. Update the entry for `fhirServer.core.serverRegistryResourceProviderEnabled` to true in `~/path/to/wlp/usr/servers/fhir-server/config/default/fhir-server-config.json` 
 
 ### Running the server
 Once configured, you can start and stop the server from the Servers view.
