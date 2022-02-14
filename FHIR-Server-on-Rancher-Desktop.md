@@ -56,7 +56,7 @@ image:
   tag: test
 replicaCount: 1
 schemaMigration:
-  enabled: false
+  enabled: true
   image:
     repository: ibm-fhir-schematool
     tag: latest
