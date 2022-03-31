@@ -54,6 +54,7 @@ Maybe 'enableMultitenancy' could be a new config property in the system config a
 
 ### Drop support for CADF
 Go all-in on FHIR AuditEvent
+However, note that AuditEvent is not normative and has significant edits proposed for R5.
 
 ### Drop support for Db2
 The Db2 implementation was originally designed for running a multi-tenant cloud service.
