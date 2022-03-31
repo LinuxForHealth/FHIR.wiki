@@ -1,30 +1,30 @@
 ## Good Ideas
 
-### Java [ ]
+### Java [4.11]
 Drop support for Java 8 as a compile/runtime target. (was: Switch to the latest OpenJ9 LTS.)
 
-### FHIRPersistence [x]
+### FHIRPersistence [4.11]
 We introduced new flavors of create and update (createWithMeta and updateWithMeta). We should remove the old ones.
 
 Whole system history also adds new options to the FHIRPersistence changes API. We should remove the old ones.
 
-### Drop support for Export to Parquet [x]
+### Drop support for Export to Parquet [4.11]
 We already ship with it disabled and we opened https://github.com/IBM/FHIR/issues/3139 to further mark it deprecated.
 See https://github.com/IBM/FHIR/issues/3070 for one reason we might want to remove it entirely.
 Having folks transform from NDJSON to Parquet seems like a suitable replacement.
 We could even write a spark job that does that for them if we really want.
 
-### Implement https://github.com/IBM/FHIR/issues/2026 [x]
+### Implement https://github.com/IBM/FHIR/issues/2026 [4.11]
 This changes the default external behavior of our whole-system-history endpoint, so it would be good to fold it into a major release bump.
 
-### Remove profile examples from fhir-examples [ ]
+### Remove profile examples from fhir-examples [partially done in 4.11]
 We've moved to packaging these under src/test/resources of the individual IG projects under conformance, so I think we should go all in on that and remove them from fhir-examples.
 
-### Make skippable updates (update-only-if-modified) behavior the default
+### Make skippable updates (update-only-if-modified) behavior the default [5.0]
 Originally added for https://github.com/IBM/FHIR/issues/2263 the server will skip updates if the resource content hasn't changed and the user opts in via the `X-FHIR-UPDATE-IF-MODIFIED` header.
 There seems to already be broad support for this idea in the community (e.g. https://chat.fhir.org/#narrow/stream/179166-implementers/topic/Handling.20of.20Updates/near/270802907 ) and so I think we could remove the client opt-in and just make this the default behavior for 5.0
 
-### Unify the FHIRResourceType and ResourceType code subtypes
+### Unify the FHIRResourceType and ResourceType code subtypes [5.0]
 We name the code subtypes by the binding name from the resources which have a required binding to them.
 In the case of FHIRResource and ResourceType, the binding names are different but they actually target the same valueset...leading to this ugly duplication in our generated model.
 Because this one is used pretty widely, I think it makes sense for special logic.  I propose 'ResourceTypeCode' for the name.
