@@ -43,6 +43,13 @@ Mostly changes javax to jakarta packages...maybe a few unexpected surprises
 ### Change from CXF to RESTEasy
 See https://github.com/IBM/FHIR/issues/3206
 
+### Split system config from tenant config
+Today we have system-level config and tenant-specific config mixed together in a single file with a table at https://ibm.github.io/FHIR/guides/FHIRServerUsersGuide#513-property-attributes to define which is which.
+
+However we also treat the "default" config as its own tenant and there is no way to disable that.
+I think it would make more sense to have system config in one file and tenant config in a separate file.
+Maybe 'enableMultitenancy' could be a new config property in the system config and only then would we look for the tenant config?
+
 ## Crazy Ideas
 
 ### Drop support for CADF
