@@ -144,10 +144,10 @@ Executable jar files for the fhir-persistence-schema, fhir-swagger-generator, fh
 * [fhir-path-YOUR_VERSION_HERE-cli.jar](https://github.com/IBM/FHIR/releases/download/YOUR_VERSION_HERE/fhir-path-YOUR_VERSION_HERE-cli.jar)
 
 Usage is documented in the corresponding README files:
-* https://github.com/IBM/FHIR/tree/master/fhir-persistence-schema
-* https://github.com/IBM/FHIR/tree/master/fhir-swagger-generator
-* https://github.com/IBM/FHIR/tree/master/fhir-bucket
-* https://github.com/IBM/FHIR/tree/master/fhir-path
+* https://github.com/IBM/FHIR/tree/main/fhir-persistence-schema
+* https://github.com/IBM/FHIR/tree/main/fhir-swagger-generator
+* https://github.com/IBM/FHIR/tree/main/fhir-bucket
+* https://github.com/IBM/FHIR/tree/main/fhir-path
 
 For Maven users, all project binaries are posted to Maven Central with a version of `YOUR_VERSION_HERE`.
 ```
