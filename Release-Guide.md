@@ -61,11 +61,11 @@ Monitor the actions for success (usually over an hour).
 ## Release
 - Review and summarize the Release description at https://github.com/IBM/FHIR/releases
   - Especially check the version tag (e.g. `YOUR_VERSION_HERE` in the template below) on all the downloads in the "Using the release" section
-  - Note any issues or PRs with the ["deprecation" label](https://github.com/IBM/FHIR/issues?q=label%3Adeprecation) for the Deprecated section
-  - Note any issues or PRs with the ["removal" label](https://github.com/IBM/FHIR/issues?q=label%3Aremoval) for the Removed section
-  - Note any issues or PRs with the ["configuration" label](https://github.com/IBM/FHIR/issues?q=label%3Aconfiguration) for the Migration Considerations
-  - Note any issues or PRs with the ["schema-change" label](https://github.com/IBM/FHIR/issues?q=label%3Aschema-change) for the Migration Considerations
-  - Note any issues or PRs with the ["reindex" label](https://github.com/IBM/FHIR/issues?q=label%3Areindex) for the Migration Considerations
+  - Note any issues or PRs with the ["deprecation" label](https://github.com/IBM/FHIR/issues?q=label%3Adeprecation+is%3Aclosed+sort%3Aupdated-desc) for the Deprecated section
+  - Note any issues or PRs with the ["removal" label](https://github.com/IBM/FHIR/issues?q=label%3Aremoval+is%3Aclosed+sort%3Aupdated-desc) for the Removed section
+  - Note any issues or PRs with the ["configuration" label](https://github.com/IBM/FHIR/issues?q=label%3Aconfiguration+is%3Aclosed+sort%3Aupdated-desc) for the Migration Considerations
+  - Note any issues or PRs with the ["schema-change" label](https://github.com/IBM/FHIR/issues?q=label%3Aschema-change+is%3Aclosed+sort%3Aupdated-desc) for the Migration Considerations
+  - Note any issues or PRs with the ["reindex" label](https://github.com/IBM/FHIR/issues?q=label%3Areindex+is%3Aclosed+sort%3Aupdated-desc) for the Migration Considerations
 
 - Download the artifacts from OSSRH / Maven Central and upload them to the GitHub Release
   - `fhir-install-*.zip` from both https://repo1.maven.org/maven2/com/ibm/fhir/fhir-install and the GitHub [Build and Release](https://github.com/IBM/FHIR/actions/workflows/release.yml) workflow's Artifacts (Previously, fhir-server-distribution.zip)
