@@ -62,6 +62,7 @@ Monitor the actions for success (usually over an hour).
 - Review and summarize the Release description at https://github.com/IBM/FHIR/releases
   - Especially check the version tag (e.g. `YOUR_VERSION_HERE` in the template below) on all the downloads in the "Using the release" section
   - Note any issues or PRs with the ["deprecation" label](https://github.com/IBM/FHIR/issues?q=label%3Adeprecation) for the Deprecated section
+  - Note any issues or PRs with the ["removal" label](https://github.com/IBM/FHIR/issues?q=label%3Aremoval) for the Removed section
   - Note any issues or PRs with the ["configuration" label](https://github.com/IBM/FHIR/issues?q=label%3Aconfiguration) for the Migration Considerations
   - Note any issues or PRs with the ["schema-change" label](https://github.com/IBM/FHIR/issues?q=label%3Aschema-change) for the Migration Considerations
   - Note any issues or PRs with the ["reindex" label](https://github.com/IBM/FHIR/issues?q=label%3Areindex) for the Migration Considerations
