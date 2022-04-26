@@ -99,7 +99,7 @@ This release focuses on fixing bugs and implementing ...
 
 ### Changed
 - IF NEEDED: Schema version is now REPLACE_ME
-- IF NEEDED(update date at end): [Dependency updates](https://github.com/IBM/FHIR/issues?q=label%3Adependencies+is%3Aclosed+sort%3Aupdated-desc+is%3Amerged+updated%3A%3E%3D2021-11-24)
+- IF NEEDED(update date at end): [Dependency updates](https://github.com/IBM/FHIR/issues?q=label%3Adependencies+is%3Aclosed+sort%3Aupdated-desc+is%3Amerged+updated%3aPRIOR_RELEASE_DATE..CURRENT_RELEASE_DATE)
 
 ### Deprecated
 -
