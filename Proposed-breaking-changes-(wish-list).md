@@ -23,6 +23,7 @@ We've moved to packaging these under src/test/resources of the individual IG pro
 ### Make skippable updates (update-only-if-modified) behavior the default [5.0]
 Originally added for https://github.com/IBM/FHIR/issues/2263 the server will skip updates if the resource content hasn't changed and the user opts in via the `X-FHIR-UPDATE-IF-MODIFIED` header.
 There seems to already be broad support for this idea in the community (e.g. https://chat.fhir.org/#narrow/stream/179166-implementers/topic/Handling.20of.20Updates/near/270802907 ) and so I think we could remove the client opt-in and just make this the default behavior for 5.0
+https://github.com/IBM/FHIR/issues/3614
 
 ### Unify the FHIRResourceType and ResourceType code subtypes [5.0]
 We name the code subtypes by the binding name from the resources which have a required binding to them.
