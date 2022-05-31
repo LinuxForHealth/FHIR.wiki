@@ -62,7 +62,7 @@ The Db2 implementation was originally designed for running a multi-tenant cloud 
 Supporting multiple tenants per schema adds a lot of complexity.
 We've had https://github.com/IBM/FHIR/issues/840 open for adding a simpler flavor of Db2 support (more in line with our postgresql implementation) for a long while, but I think most users of our 4.x line are just using PostgreSQL anyway.
 
-The potential gains (in terms of simplicity) for dropping db2 support is probably not even as strong an argument as the reduction in *testing* burden.
+The potential gains (in terms of simplicity) for dropping db2 support is probably not even as strong an argument as the reduction in *testing* burden. I opened https://github.com/IBM/FHIR/issues/3676 for it.
 
 ### Reorganize project modules
 for example:
