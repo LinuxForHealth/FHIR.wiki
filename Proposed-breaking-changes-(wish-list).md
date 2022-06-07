@@ -64,7 +64,7 @@ We've had https://github.com/IBM/FHIR/issues/840 open for adding a simpler flavo
 
 The potential gains (in terms of simplicity) for dropping db2 support is probably not even as strong an argument as the reduction in *testing* burden. I opened https://github.com/IBM/FHIR/issues/3676 for it.
 
-### Drop support for Db2
+### Support configurable RBAC
 Introduce configurable role-based access control for resource interactions and extended operations.
 Currently we support per-resource-type interaction filters like this:
 ```
