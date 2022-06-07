@@ -64,6 +64,97 @@ We've had https://github.com/IBM/FHIR/issues/840 open for adding a simpler flavo
 
 The potential gains (in terms of simplicity) for dropping db2 support is probably not even as strong an argument as the reduction in *testing* burden. I opened https://github.com/IBM/FHIR/issues/3676 for it.
 
+### Drop support for Db2
+Introduce configurable role-based access control for resource interactions and extended operations.
+Currently we support per-resource-type interaction filters like this:
+```
+"resources": {
+    "open": false,
+    "Condition": {
+        "interactions": ["create", "update", "read", "vread", "history", "search"]
+    },
+    "Observation": {
+        "interactions": ["create", "read", "vread", "history", "delete"]
+    },
+    "Medication": {
+    }
+    ...
+```
+
+What might be interesting is to introduce role-based controls so that might become something like this:
+```
+"resources": {
+    "open": false,
+    "Condition": {
+        "interactions": {
+            "create": ["Practitioners"],
+            "update": ["Practitioners"],
+            "read": ["FHIRUsers"], 
+            "vread": ["FHIRUsers"],
+            "history": ["FHIRUsers"],
+            "search": ["FHIRUsers"]
+        }
+    },
+    "Observation": {
+        "interactions": {
+            "create": ["*"],
+            "read": ["FHIRUsers"],
+            "update": ["MyCustomRole"],
+            "vread": ["MyCustomRole"],
+            "history": ["MyCustomRole"],
+            "delete": ["FHIRAdmin"]
+        }
+    },
+    "Medication": {
+        "interactions": {
+            "create": ["FHIRUsers"],
+            "read": ["EVERYONE"],
+            "search": ["EVERYONE"]
+        }
+    }
+    ...
+```
+
+Or possibly based on security labels:
+```
+    "security": {
+        "cors": true,
+        ...
+        "labelRoles" {
+            "http://terminology.hl7.org/CodeSystem/v3-Confidentiality|U": ["FHIRUsers"],
+            "http://terminology.hl7.org/CodeSystem/v3-Confidentiality|R": ["FHIRAdmin"],
+        }
+    }
+```
+
+We already have something like this for the $erase operation, and I think we could extend it to include all other extended operations as well:
+```
+        "operations": {
+            "erase": {
+                "enabled": true,
+                "allowedRoles": [
+                    "FHIROperationAdmin",
+                    "FHIRUsers"
+                ]
+            },
+            "healthcheck": {
+                "enabled": true,
+                "allowedRoles": [
+                    "FHIROperationAdmin",
+                    "FHIRUsers"
+                ]
+            },
+            "healthcheck": {
+                "enabled": true,
+                "allowedRoles": [
+                    "FHIROperationAdmin",
+                    "FHIRUsers"
+                ]
+            },
+            ...
+        }
+```
+
 ### Reorganize project modules
 for example:
 ```
