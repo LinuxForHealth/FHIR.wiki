@@ -57,7 +57,7 @@ Maybe 'enableMultitenancy' could be a new config property in the system config a
 Go all-in on FHIR AuditEvent
 However, note that AuditEvent is not normative and has significant edits proposed for R5.
 
-### Drop support for Db2
+### Drop support for Db2 [5.0]
 The Db2 implementation was originally designed for running a multi-tenant cloud service.
 Supporting multiple tenants per schema adds a lot of complexity.
 We've had https://github.com/IBM/FHIR/issues/840 open for adding a simpler flavor of Db2 support (more in line with our postgresql implementation) for a long while, but I think most users of our 4.x line are just using PostgreSQL anyway.
