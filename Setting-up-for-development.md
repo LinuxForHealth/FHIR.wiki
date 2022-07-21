@@ -13,16 +13,16 @@
 
 ## Prereqs
 ### Java 11
-The IBM FHIR Server requires Java 11 and has been tested with OpenJDK 11. To install Java on your system, we recommend downloading and installing OpenJDK 11 from [https://adoptium.net](https://adoptium.net/?variant=openjdk11).
+The LinuxForHealth FHIR Server requires Java 11 or higher and has been tested with OpenJDK 11. To install Java on your system, we recommend downloading and installing OpenJDK 11 from [https://adoptium.net](https://adoptium.net/?variant=openjdk11).
 
 ### Maven
-The IBM FHIR Server is a multi-module Maven project. Any recent version of Maven should work. Download from the [Maven download site](https://maven.apache.org/download.cgi).
+The LinuxForHealth FHIR Server is a multi-module Maven project. Any recent version of Maven should work. Download from the [Maven download site](https://maven.apache.org/download.cgi).
 
 ### Git Tools
 To download this repository or a fork, you should have Git Tools installed.  Download and install from [git-scm](https://git-scm.com/downloads).
 
 ### Docker
-Optional: If you intend to use IBM FHIR Server in a container or build the image.  You can install [Docker Desktop](https://www.docker.com/products/docker-desktop) or another option is [Rancher Desktop](https://rancherdesktop.io).  You can find helpful information on using Rancher Desktop with the IBM FHIR Server [here](https://github.com/IBM/FHIR/wiki/FHIR-Server-on-Rancher-Desktop).
+Optional: If you intend to use LinuxForHealth FHIR Server in a container or build the image.  You can install [Docker Desktop](https://www.docker.com/products/docker-desktop) or another option is [Rancher Desktop](https://rancherdesktop.io).  You can find helpful information on using Rancher Desktop with the LinuxForHealth FHIR Server [here](https://github.com/LinuxForHealth/FHIR/wiki/FHIR-Server-on-Rancher-Desktop).
 
 ### Eclipse
 Optional: Other IDEs / code editors may work for you, but most of the maintainers use Eclipse.
@@ -40,16 +40,18 @@ Once installed, navigate to Preferences and make the following changes:
 
     This step speeds up workspace builds by avoiding needless validation of sample files. Manual validation can still be performed by right-clicking a file and choosing `Validate`.
 
-2. Import the Style Guide [**Style Guide**](https://github.com/IBM/FHIR/wiki/Style-Guide), remember to import the formatting. Click Eclipse > Preference. Click on Java > Code Style > Formatter. Import the Style Guide - [TeamRules.xml](https://raw.githubusercontent.com/wiki/IBM/FHIR/TeamRules.xml) You will need to import the Style Guide for each unique Eclipse workspace. 
+2. Import the [Code Style Format Rules](https://raw.githubusercontent.com/wiki/LinuxForHealth/FHIR/TeamRules.xml) via Eclipse > Preferences... > Java > Code Style > Formatter > Import... 
+    
+    The rules attempt to codify some of the preferences documented in our [Style Guide](https://github.com/LinuxForHealth/FHIR/wiki/Style-Guide), although the only one we enforce is favoring spaces over tabs. You will need to import the Style Guide for each unique Eclipse workspace. 
 
 4. Configure 'General > Editors > Text Editors' with 'Insert spaces for tabs' (4 spaces). 
 
-5. Import the Code Template Click Eclipse > Preference. Click on Java > Code Style > Code Template. Import the Template - [Template.xml](https://raw.githubusercontent.com/wiki/IBM/FHIR/codetemplates.xml) 
+5. Import the Code Template Click Eclipse > Preference. Click on Java > Code Style > Code Template. Import the Template - [Template.xml](https://raw.githubusercontent.com/wiki/LinuxForHealth/FHIR/codetemplates.xml) 
 
 You are now ready to build the code, setup Open Liberty and import the projects.
 
 ## Build the code
-Git fork and clone the IBM FHIR Server repository following the [GitHub Standard Fork & Pull Request Workflow](https://gist.github.com/Chaser324/ce0505fbed06b947d962).  For instance, `git clone git@github.com:<myuser>/FHIR.git` where `<myuser>` is your GitHub user or GitHub organization.
+Git fork and clone the LinuxForHealth FHIR repository following the [GitHub Standard Fork & Pull Request Workflow](https://gist.github.com/Chaser324/ce0505fbed06b947d962).  For instance, `git clone git@github.com:<myuser>/FHIR.git` where `<myuser>` is your GitHub user or GitHub organization.
 
 Once cloned locally, execute the following from the root of the repository: 
 
@@ -105,12 +107,12 @@ The IBM FHIR Server team is using Eclipse; feel free to use anything you want wh
 2. Delete the extraneous EAR projects for each project used in the FHIR server webapps. There is a [Liberty Tools issue](https://github.com/OpenLiberty/open-liberty-tools/issues/349) which leads to the automatic creation of extraneous. These projects are only generated a single time and should be deleted from your system (delete all EAR projects). Note, these may not appear until you add the war files to the Open Liberty server in Eclipse.
 
 3. If you import fhir-tools, you may be prompted to fix the m2e connector for maven-plugin-plugin. The error details are: `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-plugin-plugin:3.6.0:descriptor (execution: mojo-descriptor, phase: process-classes)`
-* In this case, it is recommended you 'Setup Maven plugin connectors', and click Finish. 
+    * In this case, it is recommended you 'Setup Maven plugin connectors', and click Finish. 
 
 4. If you are prompted to install the m2e connector for Checkstyle Plugin, please do install and setup. `Plugin execution not covered by lifecycle configuration: org.apache.maven.plugins:maven-checkstyle-plugin:3.1.0:check (execution: default, phase: validate)`
 
 ## Running from Eclipse
-To run the IBM FHIR Server from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
+To run the LinuxForHealth FHIR Server from Eclipse you must first install a Liberty Server. Due to special packaging requirements of the FHIR persistence layer, its simplest to "install" the Server to a local directory first, then Define a Server in eclipse and point it at the install location.
 
 ### Installing the server
 After building the project, navigate to `fhir-install/target`, unzip `fhir-server-distribution.zip`, and enter the directory; then
@@ -118,8 +120,8 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 1. From a terminal, execute `./install.sh <targetDir>` or `install.bat <targetDir>` depending on your platform. This will install OpenLiberty to that location with a single server named "defaultServer".
 2. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed - `<targetDir>/wlp`.
 3. Right-click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
-4. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server-webapp/src/main/liberty/config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 67](https://github.com/IBM/FHIR/blob/main/fhir-server-webapp/src/main/liberty/config/server.xml#L67).
-5. Create an embedded derby database (bootstrapping) by running [https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh](https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh). For example:
+4. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server-webapp/src/main/liberty/config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 70](https://github.com/LinuxForHealth/FHIR/blob/main/fhir-server-webapp/src/main/liberty/config/server.xml#L70).
+5. Create an embedded derby database (bootstrapping) by running [https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh](https://github.com/LinuxForHealth/FHIR/blob/main/build/derby-bootstrap.sh). For example:
     ```
     build/derby-bootstrap.sh /path/to/wlp/usr/servers/defaultServer
     ```
