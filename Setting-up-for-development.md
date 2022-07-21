@@ -29,7 +29,7 @@ Optional: Other IDEs / code editors may work for you, but most of the maintainer
 
 **Note**: do not attempt to mix the Liberty Developer Tools with Spring Boot tools - they appear to conflict.
 
-Download [Eclipse IDE for Enterprise Java and Web Developers](https://www.eclipse.org/downloads/packages/release/2021-12/r) and install the following plugins:
+Download [Eclipse IDE for Enterprise Java and Web Developers](https://www.eclipse.org/downloads/packages/release/2022-06/r) and install the following plugins:
 
 * [**TestNG**](https://testng.org/doc/eclipse.html) - Use 'Help > Install New Software', Enter into the Work with field, the following [https://testng.org/testng-eclipse-update-site](https://testng.org/testng-eclipse-update-site/), and install all items.
 * [**IBM Liberty Developer Tools**](https://marketplace.eclipse.org/content/ibm-liberty-developer-tools). This can be installed via the Marketplace. **Note**: there is a [bad bug](https://github.com/OpenLiberty/open-liberty-tools/issues/407) which prevents the Liberty Developer Tools from working with eclipse 2020-09 / 2020-12; to mitigate you can use a development build as mentioned at https://github.com/OpenLiberty/open-liberty-tools/issues/407#issuecomment-748338203
