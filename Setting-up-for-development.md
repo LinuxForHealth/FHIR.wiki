@@ -65,8 +65,7 @@ Since it rarely changes, we keep it out of the main build.
 
 2. `mvn clean install -f fhir-parent`
 
-This command invokes the IBM FHIR Server build with all of the tests. If you want to skip the tests, add ` -DskipTests`.
-
+This command invokes the build with all of the tests. If you want to skip the tests, add ` -DskipTests`.
 After the build completes, `fhir-install/target` will contain the zip installable. 
 
 3. Optionally, once the build completes, you can build a docker image from the installable by running: 
