@@ -131,6 +131,7 @@ At this point you should have a working server. You can start and stop the serve
 If you wish to run our integration tests (under fhir-server-test), you must configure the server as described in the next section.
 
 ## Running the end-to-end tests from Eclipse
+To configure the server for our end-to-end integration tests:
 1. From eclipse, copy the folders from `fhir-server-webapp/src/test/liberty/config` to `Liberty Runtime/servers/defaultServer`. After the copy you should have:
     * three folders under "defaultServer/config": `default`, `tenant1` and `tenant2`
     * two files under "defaultServer/configDropins/overrides": `datasource-derby.xml` and `trace.xml`
