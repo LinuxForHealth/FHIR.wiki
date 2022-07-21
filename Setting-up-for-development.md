@@ -76,6 +76,8 @@ The [Liberty Maven Plugin](https://github.com/OpenLiberty/ci.maven) provides a q
 
 To run the server in Liberty's [dev mode](https://openliberty.io/docs/latest/development-mode.html), perform the following steps.
 
+Note: There is currently a Liberty Maven Plugin [bug](https://github.com/OpenLiberty/ci.maven/issues/1561) that prevents hot loading from working with our multi-module project.
+
 ### Bootstrap the database
 For Mac OSX / Linux environments, execute the `build/derby-bootstrap.sh` shell script to generate a derby database at the root of the project:
 ```sh
