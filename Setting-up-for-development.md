@@ -116,25 +116,29 @@ To run the IBM FHIR Server from Eclipse you must first install a Liberty Server.
 After building the project, navigate to `fhir-install/target`, unzip `fhir-server-distribution.zip`, and enter the directory; then
 
 1. From a terminal, execute `./install.sh <targetDir>` or `install.bat <targetDir>` depending on your platform. This will install OpenLiberty to that location with a single server named "defaultServer".
-2. Once done installing, navigate to `<targetDir>/wlp/usr/servers/fhir-server/apps` and delete the apps (`rm -f *.war`) contained in that directory.  We're going to replace them with the apps from Eclipse.
-3. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed - `<targetDir>/wlp`.
-4. From eclipse, copy the folders `tenant1` and `tenant2` from `fhir-server/liberty-config-tenants` to `Liberty Runtime/servers/fhir-server/config`. After the copy you should have three folders there: `default`, `tenant1` and `tenant2`. (if the server is running, you will need to stop and re-start it)
-5. From eclipse, copy `fhir-operation-test/target/fhir-operation-test-<VERSION>-tests.jar` to `Liberty Runtime/servers/fhir-server/userlib/`, replacing VERSION with the current version. If the server is running, you will need to stop and re-start it.
-6. Right-click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
-7. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server-webapp/src/main/liberty/config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 67](https://github.com/IBM/FHIR/blob/main/fhir-server-webapp/src/main/liberty/config/server.xml#L67).
-8. From Eclipse, navigate to your Liberty server > configDropins > disabled, copy the [database-derby.xml](https://raw.githubusercontent.com/IBM/FHIR/main/fhir-server-webapp/src/main/liberty/config/configDropins/disabled/datasource-derby.xml) into the defaults directory. 
-9. Create the derby databases (bootstrapping) by running [https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh](https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh). For example:
+2. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed - `<targetDir>/wlp`.
+3. Right-click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
+4. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server-webapp/src/main/liberty/config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 67](https://github.com/IBM/FHIR/blob/main/fhir-server-webapp/src/main/liberty/config/server.xml#L67).
+5. Create an embedded derby database (bootstrapping) by running [https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh](https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh). For example:
     ```
-    build/derby-bootstrap.sh ~/path/to/wlp/usr/servers/fhir-server
+    build/derby-bootstrap.sh /path/to/wlp/usr/servers/defaultServer
     ```
-    This will use the fhir-persistence-schema cli jar to create derby databases under this directory which align with the locations in the 
-    database-derby.xml copied in the previous step.
-10. Update the entry for `fhirServer.core.serverRegistryResourceProviderEnabled` to true in `~/path/to/wlp/usr/servers/fhir-server/config/default/fhir-server-config.json` 
+    This will use the fhir-persistence-schema cli jar to create derby databases under this directory. The script creates 4 separate databases, but only "fhirDB" is used by default...the others are used by our integration tests.
 
-### Running the server
-Once configured, you can start and stop the server from the Servers view.
+Note: the fhir-server application is large and takes a bit to start; it is recommend to turn automatic publishing off. This can be done by double-clicking the server in the eclipse Servers view, expanding "Publishing" in the Overview, and selecting `Never publish automatically`.
+
+At this point you should have a working server. You can start and stop the server from the Servers view.
+If you wish to run our integration tests (under fhir-server-test), you must configure the server as described in the next section.
 
 ## Running the end-to-end tests from Eclipse
+1. From eclipse, copy the folders from `fhir-server-webapp/src/test/liberty/config` to `Liberty Runtime/servers/defaultServer`. After the copy you should have:
+    * three folders under "defaultServer/config": `default`, `tenant1` and `tenant2`
+    * two files under "defaultServer/configDropins/overrides": `datasource-derby.xml` and `trace.xml`
+2. From eclipse, copy `fhir-operation-test/target/fhir-operation-test-<VERSION>.jar` to `defaultServer/userlib/`, replacing VERSION with the current version. If the server is running, you will need to re-start it.
+3. Update the entry for `fhirServer.core.serverRegistryResourceProviderEnabled` to true in `defaultServer/config/default/fhir-server-config.json`
+
 With a running server on localhost:9443, navigate to `fhir-server-test/src/test/java`, right-click `testng.xml`, and Run As a TestNG Suite.
 
 Alternative endpoints and client settings can be configured at `fhir-server-test/src/test/resources/test.properties`.
+
+Tip: to debug tests, set `fhirclient.logging.enabled = true` in test.properties; this will log the exact request/response for each exchange with the server.
