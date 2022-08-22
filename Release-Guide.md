@@ -1,9 +1,12 @@
+# Container Images
+The LinuxForHealth FHIR container images are published to the GitHub Packages Container Registry under [LinuxForHealth](https://github.com/orgs/LinuxForHealth/packages?ecosystem=container).
+
+Previously, the IBM FHIR Server container images were published at Docker Hub under [ibmcom](https://hub.docker.com/u/ibmcom).
+
 # Maven Artifacts
-Starting with version 4.7.0, the IBM FHIR Server modules are published at [Maven Central](https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases?tab=packages).
+The LinuxForHealth FHIR modules are published to Maven Central under groupId [org.linuxforhealth.fhir](https://repo1.maven.org/maven2/org/linuxforhealth/fhir).
 
-Previous versions were published to [Bintray](https://bintray.com/beta/#/ibm-watson-health/ibm-fhir-server-releases?tab=packages) and subsequently copied to the corresponding version under https://github.com/IBM/FHIR/releases once we learned that Bintray is being [sunset](https://jfrog.com/blog/into-the-sunset-bintray-jcenter-gocenter-and-chartcenter).
-
-For uninterrupted access to package versions prior to 4.7.0, please download the corresponding release-repo zip from the corresponding release and cache your repository locally. 
+Previously, the IBM FHIR Server modules were published under groupId [com.ibm.fhir](https://repo1.maven.org/maven2/com/ibm/fhir).
 
 ***
 
@@ -68,16 +71,15 @@ Monitor the actions for success (usually over an hour).
   - Note any issues or PRs with the ["reindex" label](https://github.com/IBM/FHIR/issues?q=label%3Areindex+is%3Aclosed+sort%3Aupdated-desc) for the Migration Considerations
 
 - Download the artifacts from OSSRH / Maven Central and upload them to the GitHub Release
-  - `fhir-install-*.zip` from both https://repo1.maven.org/maven2/com/ibm/fhir/fhir-install and the GitHub [Build and Release](https://github.com/IBM/FHIR/actions/workflows/release.yml) workflow's Artifacts (Previously, fhir-server-distribution.zip)
-  - `fhir-persistence-schema-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-persistence-schema
-  - `fhir-swagger-generator-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-swagger-generator
-  - `fhir-bucket-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-bucket
-  - `fhir-path-*-cli.jar` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-path
-  - `fhir-validation-*.zip` from https://repo1.maven.org/maven2/com/ibm/fhir/fhir-validation
+  - `fhir-install-*.zip` from both https://repo1.maven.org/maven2/org/linuxforhealth/fhir/fhir-install and the GitHub [Build and Release](https://github.com/IBM/FHIR/actions/workflows/release.yml) workflow's Artifacts (Previously, fhir-server-distribution.zip)
+  - `fhir-persistence-schema-*-cli.jar` from https://repo1.maven.org/maven2/org/linuxforhealth/fhir/fhir-persistence-schema
+  - `fhir-swagger-generator-*-cli.jar` from https://repo1.maven.org/maven2/org/linuxforhealth/fhir/fhir-swagger-generator
+  - `fhir-bucket-*-cli.jar` from https://repo1.maven.org/maven2/org/linuxforhealth/fhir/fhir-bucket
+  - `fhir-path-*-cli.jar` from https://repo1.maven.org/maven2/org/linuxforhealth/fhir/fhir-path
+  - `fhir-validation-*.zip` from https://repo1.maven.org/maven2/org/linuxforhealth/fhir/fhir-validation
 
 ## Communication
-- Announce on Zulip at https://chat.fhir.org/#narrow/stream/212434-ibm/topic/releases
-- Announce on Slack at #ibm-fhir
+- Announce on Zulip at https://chat.fhir.org/#narrow/stream/212434-LinuxForHealth/topic/releases
 
 ## Draft the next release
 - Increment the patch version in all the pom.xml files. We may chose to bump the major or minor version numbers later, but for now just do the patch. Eventually, we'd like to version each module independently and this step will go away.
@@ -115,7 +117,7 @@ This release focuses on...
 <a id="YOUR_VERSION_HERE-migration-considerations"/>
 
 ## Migration Considerations
-To migrate from a prior version of the IBM FHIR Server to version YOUR_VERSION_HERE:
+To migrate from a prior version to version YOUR_VERSION_HERE:
 1. Analyze configuration changes and prepare for the upgrade
    * SUMMARY OF FHIR-SERVER-CONFIG CHANGES FOR THE RELEASE
    * SUMMARY OF LIBERTY SERVER.XML CHANGES FOR THE RELEASE
@@ -135,7 +137,7 @@ If upgrading from a version prior to PRIOR_VERSION_HERE, be sure to review the a
 Note: for schema migrations, only the latest version of the fhir-persistence-schema tool must be run.
 
 ## Using the Release
-Run or extend the Docker image from https://hub.docker.com/r/ibmcom/ibm-fhir-server or download [fhir-install-YOUR_VERSION_HERE.zip](https://github.com/LinuxForHealth/FHIR/releases/download/YOUR_VERSION_HERE/fhir-install-YOUR_VERSION_HERE.zip) and install as described at https://linuxforhealth.github.io/FHIR/guides/FHIRServerUsersGuide.
+Run or extend the Docker image from https://github.com/LinuxForHealth/FHIR/pkgs/container/fhir-server or download [fhir-install-YOUR_VERSION_HERE.zip](https://github.com/LinuxForHealth/FHIR/releases/download/YOUR_VERSION_HERE/fhir-install-YOUR_VERSION_HERE.zip) and install as described at https://linuxforhealth.github.io/FHIR/guides/FHIRServerUsersGuide.
 
 Executable jar files for the fhir-persistence-schema, fhir-swagger-generator, fhir-bucket, and fhir-path projects are also available:
 * [fhir-persistence-schema-YOUR_VERSION_HERE-cli.jar](https://github.com/LinuxForHealth/FHIR/releases/download/YOUR_VERSION_HERE/fhir-persistence-schema-YOUR_VERSION_HERE-cli.jar)
