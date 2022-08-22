@@ -98,7 +98,7 @@ This release focuses on...
 -
 
 ### Changed
-- [IF NEEDED]The database schema version is now `V0030`
+- [IF NEEDED]The database schema version is now `SCHEMA_VERSION`
 - [IF NEEDED(update the dates)][Dependency updates](https://github.com/LinuxForHealth/FHIR/issues?q=label:dependencies+is:closed+sort:updated-desc+is:merged+updated:2022-PREV_RELEASE_DATE..2022-CURR_RELEASE_DATE)
 
 ### Deprecated
