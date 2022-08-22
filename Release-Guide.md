@@ -80,7 +80,6 @@ Monitor the actions for success (usually over an hour).
 - Announce on Slack at #ibm-fhir
 
 ## Draft the next release
-- Update `build/docker/download-schema-jar.sh` to set `SCHEMA_VERSION` the version that you just released. This will ensure that the migration is tested from the previous schema version.
 - Increment the patch version in all the pom.xml files. We may chose to bump the major or minor version numbers later, but for now just do the patch. Eventually, we'd like to version each module independently and this step will go away.
 ```
 PREVIOUS=4.3.1-SNAPSHOT
