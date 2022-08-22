@@ -17,8 +17,6 @@ Previously, the IBM FHIR Server modules were published under groupId [com.ibm.fh
   - Should this module be deployed? if not, add a maven.deploy.skip property to the module.
 
 ## Build
-- In `build/docker/download-schema-jar.sh`, make sure `SCHEMA_VERSION` is set to the previous release. This will ensure that the migration is tested from the previous schema version.
-
 If you have added a new Implementation Guide (`fhir-ig-*`), ensure the following steps were performed:
 - update `fhir-validation/pom.xml` with the latest implementation guide maven profile to support custom validation assembly builds
 - update `build/release/config/release.json` with the custom profile under the fhir-parent entry
