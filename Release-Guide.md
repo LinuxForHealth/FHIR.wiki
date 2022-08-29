@@ -89,7 +89,7 @@ find . -iname pom.xml -not -path '**/target/*' -exec sed -i '' s/${PREVIOUS}/${N
 - Create a draft release for the next release, using the following template which is based on https://keepachangelog.com/en/1.0.0/, replacing `YOUR_VERSION_HERE` with the version tag you expect to use (e.g. bumping the patch number from the release you just made).
 
 ```
-This version of the LinuxForHealth FHIR Server supports HL7 FHIR Specification versions [4.0.1](https://www.hl7.org/fhir/r4/index.html) and [4.3.0](https://www.hl7.org/fhir/r4b/index.html).  
+This version of the LinuxForHealth FHIR Server supports HL7 FHIR versions [4.0.1](https://www.hl7.org/fhir/r4/index.html) and [4.3.0](https://www.hl7.org/fhir/r4b/index.html).  
 
 This release focuses on...
 
