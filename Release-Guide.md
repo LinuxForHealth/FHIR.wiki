@@ -130,7 +130,7 @@ Special considerations for upgrading to YOUR_VERSION_HERE:
 * fhir-persistence-schema: Prior to LinuxForHealth FHIR Server version 5.0.0, the default value for `--db-type` was `db2`. As of version 5.0.0, there is no longer a default value and `--db-type` must be specified every time.
 
 If upgrading from a version prior to PRIOR_VERSION_HERE, be sure to review the applicable migration considerations:
-* [PRIOR_VERSION_HERE migration considerations](https://github.com/LinuxForHealth/FHIR/releases#PRIOR_VERSION_HERE-migration-considerations)
+* [PRIOR_VERSION_HERE migration considerations](https://github.com/LinuxForHealth/FHIR/releases#user-content-PRIOR_VERSION_HERE-migration-considerations)
 
 Note: for schema migrations, only the latest version of the fhir-persistence-schema tool must be run.
 
