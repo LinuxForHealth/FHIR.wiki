@@ -61,7 +61,7 @@ Monitor the actions for success (usually over an hour).
 - Check the Latest Dockle and Trivy Report
 
 ## Release
-- Review and summarize the Release description at https://github.com/IBM/FHIR/releases
+- Review and summarize the Release description at https://github.com/LinuxForHealth/FHIR/releases
   - Especially check the version tag (e.g. `YOUR_VERSION_HERE` in the template below) on all the downloads in the "Using the release" section
   - Note any issues or PRs with the ["deprecation" label](https://github.com/IBM/FHIR/issues?q=label%3Adeprecation+is%3Aclosed+sort%3Aupdated-desc) for the Deprecated section
   - Note any issues or PRs with the ["removal" label](https://github.com/IBM/FHIR/issues?q=label%3Aremoval+is%3Aclosed+sort%3Aupdated-desc) for the Removed section
