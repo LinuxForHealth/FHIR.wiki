@@ -39,14 +39,15 @@ Monitor the actions for success (usually over an hour).
 
 ## Sonatype OSSRH
 - Navigate to https://oss.sonatype.org/#stagingRepositories
-- Login as the Continuous integration user
+- Login as the `fhirci` user
 - Ensure that all artifacts (jars, sources jars, test jars, poms, and zips) were uploaded to the staging repository with success
-- Select the Staging repository and click `Release`
+- Select the Staging repository and there should be 2 "repositories" listed
+   - click `Release` on the first one (fhir-examples)
+   - wait for that to propagate (20 minutes?)
+   - login again and click `Release` on the second one (everything else)
 
 ## DockerHub
-- Ensure the latest images are now listed:
-  - https://hub.docker.com/r/ibmcom/ibm-fhir-server/tags
-  - https://hub.docker.com/r/ibmcom/ibm-fhir-schematool/tags
+- Ensure the latest images are now listed under https://github.com/orgs/LinuxForHealth/packages
 
 ## Website
 - Confirm the Javadocs are Posted
