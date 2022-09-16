@@ -1,4 +1,4 @@
-The IBM FHIR Server has been written by many individuals over multiple years. Formatting has not been strictly enforced, but we'd like to improve it over time, so please consider the following points as you change the code.
+The LinuxForHealth FHIR Server has been written by many individuals over many years. Formatting has not been strictly enforced, but we'd like to improve it over time, so please consider the following points as you change the code.
 
 This section provides both a Style and a Code Review Guide for FHIR (and Java projects in general). It also includes tips on where to focus attention to find common bugs. Code reviews should not only look for defects present in the current code, but also be aware how the current implementation might be prone to regression in the future.
 

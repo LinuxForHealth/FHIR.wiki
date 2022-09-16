@@ -72,11 +72,12 @@ After the build completes, `fhir-install/target` will contain the zip installabl
 `docker build fhir-install`.
 
 ## Running with the Liberty Maven Plugin
-The [Liberty Maven Plugin](https://github.com/OpenLiberty/ci.maven) provides a quick and easy way to run Liberty-based applications like the IBM FHIR Server from Maven.
+The [Liberty Maven Plugin](https://github.com/OpenLiberty/ci.maven) provides a quick and easy way to run Liberty-based applications like the LinuxForHealth FHIR Server from Maven.
 
 To run the server in Liberty's [dev mode](https://openliberty.io/docs/latest/development-mode.html), perform the following steps.
 
-Note: There is currently a Liberty Maven Plugin [bug](https://github.com/OpenLiberty/ci.maven/issues/1561) that prevents hot loading from working with our multi-module project.
+> **Warning**
+> There is currently a Liberty Maven Plugin [bug](https://github.com/OpenLiberty/ci.maven/issues/1561) that prevents hot loading from working with our multi-module project.
 
 ### Bootstrap the database
 For Mac OSX / Linux environments, execute the `build/derby-bootstrap.sh` shell script to generate a derby database at the root of the project:
@@ -99,7 +100,7 @@ curl -k -i -u 'fhiruser:change-password' 'https://localhost:9443/fhir-server/api
 ```
 
 ## Import to your IDE / editor of choice
-The IBM FHIR Server team is using Eclipse; feel free to use anything you want while honoring the Style Guide and Code Template.
+The LinuxForHealth FHIR Server team is using Eclipse; feel free to use anything you want while honoring the Style Guide and Code Template.
 
 ### Importing to Eclipse
 
