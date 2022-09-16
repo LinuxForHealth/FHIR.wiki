@@ -1,11 +1,11 @@
 ## InputStream.transferTo
 
-Could obviate the need for having our own InputOutputBuffer class?  https://github.com/IBM/FHIR/pull/2088
+Could obviate the need for having our own InputOutputBuffer class?  https://github.com/LinuxForHealth/FHIR/pull/2088
 
 ## Arrays#compare
 
 We wouldn't need to do our own compare impl for our tests:
-https://github.com/IBM/FHIR/pull/2088/files#diff-a672a3278cc153609a36fab54622ae08c4550b6f8a95580f90663af0bb12e7bcR53-R54
+https://github.com/LinuxForHealth/FHIR/pull/2088/files#diff-a672a3278cc153609a36fab54622ae08c4550b6f8a95580f90663af0bb12e7bcR53-R54
 
 ## Caffeine 3.x requires Java 11
 https://github.com/ben-manes/caffeine/releases/tag/v3.0.0 
@@ -17,12 +17,12 @@ https://db.apache.org/derby/derby_downloads.html#For+Java+9+and+Higher
 This one is pretty minor, but sometimes the method predicate reference form seems to be preferred and this would let us use that when we actually need the inverse:  https://stackoverflow.com/a/51439995/161022
 
 ## TransformerFactory.newDefaultInstance()
-Java 9 supports newDefaultInstance to create a TransformerFactory using the JVM default implementation. This is preferred to using the class name directly. See: https://github.com/IBM/FHIR/issues/1226
+Java 9 supports newDefaultInstance to create a TransformerFactory using the JVM default implementation. This is preferred to using the class name directly. See: https://github.com/LinuxForHealth/FHIR/issues/1226
 
 ## XMLInputFactory.newDefaultFactory() / XMLOutputFactory.newDefaultFactory()
 Java 9 supports newDefaultFactory to create an XMLInputFactory (or XMLOutputFactory) using the JVM default implementation. This is preferred to using the class name(s) directly.
 
-See also https://github.com/IBM/FHIR/issues/2266
+See also https://github.com/LinuxForHealth/FHIR/issues/2266
 
 ## Caffeine 3.x codebase
 Java 9 is required when using Caffeine 3.x and above. We are currently using a back level 2.x version.

@@ -123,7 +123,7 @@ After building the project, navigate to `fhir-install/target`, unzip `fhir-serve
 2. From eclipse, create a New Server, select IBM/Liberty Server, `Choose an existing installation`, and point it at the server you just installed - `<targetDir>/wlp`.
 3. Right-click on the Liberty Server > Add and Remove > Add all the War files to the server. Note, I added without removing the ghosted applications.
 4. If needed, update your Liberty server's `server.xml` with the master copy that is under `fhir-server-webapp/src/main/liberty/config`. This is needed if eclipse decides to rewrite the `webApplication` element which can lose our common library reference around [line 70](https://github.com/LinuxForHealth/FHIR/blob/main/fhir-server-webapp/src/main/liberty/config/server.xml#L70).
-5. Create an embedded derby database (bootstrapping) by running [https://github.com/IBM/FHIR/blob/main/build/derby-bootstrap.sh](https://github.com/LinuxForHealth/FHIR/blob/main/build/derby-bootstrap.sh). For example:
+5. Create an embedded derby database (bootstrapping) by running [https://github.com/LinuxForHealth/FHIR/blob/main/build/derby-bootstrap.sh](https://github.com/LinuxForHealth/FHIR/blob/main/build/derby-bootstrap.sh). For example:
     ```
     build/derby-bootstrap.sh /path/to/wlp/usr/servers/defaultServer
     ```
